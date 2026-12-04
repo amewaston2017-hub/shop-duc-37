@@ -862,6 +862,26 @@ function App() {
   const [showBackupBox, setShowBackupBox] = useState(false);
   const [backupCodeInput, setBackupCodeInput] = useState("");
   const toastTimerRef = useRef(null);
+  const adminClickRef = useRef({ count: 0, timer: null });
+  const handleSecretAdminClick = () => {
+    if (isAdminAuth) {
+      setShowAdminModal(true);
+      return;
+    }
+    const st = adminClickRef.current;
+    st.count += 1;
+    if (st.timer) clearTimeout(st.timer);
+    if (st.count >= 3) {
+      st.count = 0;
+      st.timer = null;
+      setShowAdminModal(true);
+    } else {
+      st.timer = setTimeout(() => {
+        st.count = 0;
+        st.timer = null;
+      }, 2000);
+    }
+  };
   const showToast = (msg) => {
     setToastMsg(msg);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -1498,11 +1518,11 @@ function App() {
       "button",
       {
         type: "button",
-        onClick: () => setShowAdminModal(true),
+        onClick: handleSecretAdminClick,
         className: `px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${isAdminAuth ? "bg-emerald-50 text-emerald-700 border-emerald-300" : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"}`
       },
-      /* @__PURE__ */ React.createElement("span", null, "\u2699\uFE0F"),
-      /* @__PURE__ */ React.createElement("span", null, isAdminAuth ? "Ch\u1EE7 Web (\u0110\xE3 m\u1EDF)" : "Ch\u1EE7 Web")
+      /* @__PURE__ */ React.createElement("span", null, "🛡️"),
+      /* @__PURE__ */ React.createElement("span", null, isAdminAuth ? "Uy Tín (Admin)" : "Uy Tín")
     )))),
     /* @__PURE__ */ React.createElement("section", { className: "max-w-5xl mx-auto px-3 sm:px-5 pt-6 pb-4 text-center" }, /* @__PURE__ */ React.createElement("div", { className: "inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-3" }, /* @__PURE__ */ React.createElement("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ React.createElement("span", null, cloudStatus, " \u2022 Kho ", skinCatalog.length, " trang ph\u1EE5c chu\u1EA9n")), /* @__PURE__ */ React.createElement("h1", { className: "font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight" }, "\u0110\u1ECANH GI\xC1 ACC LI\xCAN QU\xC2N ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-600" }, "T\u1EF0 \u0110\u1ED8NG")), /* @__PURE__ */ React.createElement("p", { className: "text-xs sm:text-sm text-slate-600 mt-1.5 max-w-xl mx-auto font-medium" }, "T\xEDch ch\u1ECDn nhanh skin g\xE1nh gi\xE1 trong kho \u2014 b\xE1o gi\xE1 thu mua minh b\u1EA1ch, h\u1ED7 tr\u1EE3 giao d\u1ECBch tr\u1EF1c ti\u1EBFp qua Zalo ", SHOP_INFO.zaloOwner, "."), /* @__PURE__ */ React.createElement("div", { className: "mt-4 flex items-center justify-center gap-2.5 flex-wrap" }, /* @__PURE__ */ React.createElement(
       "button",
