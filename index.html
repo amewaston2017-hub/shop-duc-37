@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F59E0B">
+<title>SHOP ĐỨC 37</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  boxShadow: { '2xs': '0 1px rgb(0 0 0 / 0.05)', 'xs': '0 1px 2px 0 rgb(0 0 0 / 0.05)' },
+  backdropBlur: { 'xs': '2px' }
+} } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<style>
+html,body{margin:0;min-height:100%;}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;line-height:1.5;}
+button,input,select,textarea{font-family:inherit;}
+</style>
+</head><body><div id="root"></div>
+<script>
+const { useState, useMemo, useEffect, useRef } = React;
+const initializeApp = () => null, getAuth = () => null, signInAnonymously = async () => {
+}, signInWithCustomToken = async () => {
+}, onAuthStateChanged = () => () => {
+}, getFirestore = () => null, doc = () => null, setDoc = async () => {
+}, onSnapshot = () => () => {
+};
+const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+const app = firebaseConfig ? initializeApp(firebaseConfig) : null;
+const auth = app ? getAuth(app) : null;
+const db = app ? getFirestore(app) : null;
+const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+const SHOP_INFO = {
+  name: "SHOP \u0110\u1EE8C 37",
+  subtitle: "H\u1ED7 Tr\u1EE3 Thu Mua Nick Gi\xE1 Cao \u2022 Th\u1EA9m \u0110\u1ECBnh S\xF2ng Ph\u1EB3ng",
+  zaloPhone: "0398386678",
+  zaloOwner: "Tr\u1EA7n \u0110\u1EE9c",
+  zaloLink: "https://zalo.me/0398386678",
+  shopCatalogLink: "https://catalog.zalo.me/?cid=CjN9IZQMd0avihWZDe7ZUZkni2u-XUHcHhRNCpVmuM9SnCv7DVEKQm",
+  adminEmail: "amewaston2017@gmail.com",
+  adminPass: "021107"
+};
+const TIER_LIST = ["ALL", "SSS+", "Collab Anime", "SSS", "SS"];
+const TIER_BADGE_STYLE = {
+  "SSS+": "bg-rose-50 text-rose-700 border-rose-200",
+  "Collab Anime": "bg-purple-50 text-purple-700 border-purple-200",
+  SSS: "bg-amber-50 text-amber-800 border-amber-300",
+  SS: "bg-sky-50 text-sky-700 border-sky-200"
+};
+function normalizeVi(str) {
+  return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function formatVnd(num) {
+  const n = Math.round(Number(num) || 0);
+  return `${n.toLocaleString("vi-VN")} \u0111`;
+}
+function getNowTimeStr() {
+  const d = /* @__PURE__ */ new Date();
+  const pad = (x) => String(x).padStart(2, "0");
+  return `${pad(d.getHours())}:${pad(d.getMinutes())} \u2022 ${pad(d.getDate())}/${pad(
+    d.getMonth() + 1
+  )}/${d.getFullYear()}`;
+}
+function openExternal(url) {
+  try {
+    const w = window.open(url, "_blank", "noopener,noreferrer");
+    if (w) return;
+  } catch (e) {
+  }
+  try {
+    window.top.location.href = url;
+  } catch (e) {
+    window.location.href = url;
+  }
+}
+async function saveFileSafe(filename, data) {
+  try {
+    if (window.claude && typeof window.claude.use === "function") {
+      const dl = await window.claude.use("downloads");
+      if (dl) {
+        await dl.save({ filename, data });
+        return "saved";
+      }
+    }
+  } catch (e) {
+    if (e && e.code === "declined") return "declined";
+  }
+  return "unsupported";
+}
+const DEFAULT_56_SKINS = [
+  {
+    "id": "custom_1796013104436_yv2v",
+    "hero": "Gildu",
+    "name": "Jiji",
+    "tier": "Collab Anime",
+    "buyPrice": 35e4,
+    "note": "\u0111\u1EB9p nh\u1EA5t c\u1EE7a Gildu"
+  },
+  {
+    "id": "custom_1796013057276_xbk6",
+    "hero": "Cresht",
+    "name": "Eren",
+    "tier": "Collab Anime",
+    "buyPrice": 35e4,
+    "note": "anime ngon"
+  },
+  {
+    "id": "custom_1796011954257_7i8h",
+    "hero": "Murad",
+    "name": "Tuy\u1EC7t Th\u1EBF Th\u1EA7n Binh",
+    "tier": "SSS",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "custom_1796011940705_nki1",
+    "hero": "Airi",
+    "name": "B\xEDch H\u1EA3i Th\xE1nh N\u1EEF",
+    "tier": "SSS",
+    "buyPrice": 5e5
+  },
+  {
+    "id": "custom_1796011931921_0s04",
+    "hero": "Raz",
+    "name": "B\xE3o V\u0169 Cu\u1ED3ng L\xF4i",
+    "tier": "SSS",
+    "buyPrice": 5e5
+  },
+  {
+    "id": "hayate_ve_than",
+    "hero": "Hayate",
+    "name": "Th\u1EE9 Nguy\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS+",
+    "buyPrice": 1e6
+  },
+  {
+    "id": "nak_bach_dien",
+    "hero": "Nakroth",
+    "name": "B\u1EA1ch Di\u1EC7n Chi\u1EBFn Th\u01B0\u01A1ng",
+    "tier": "SSS+",
+    "buyPrice": 9e5
+  },
+  {
+    "id": "nak_ve_than",
+    "hero": "Nakroth",
+    "name": "Th\u1EE9 Nguy\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS+",
+    "buyPrice": 8e5
+  },
+  {
+    "id": "nak_quy_thuong",
+    "hero": "Nakroth",
+    "name": "Qu\u1EF7 Th\u01B0\u01A1ng Li\u1EC7p \u0110\u1EBF",
+    "tier": "SSS+",
+    "buyPrice": 9e5
+  },
+  {
+    "id": "murad_tuyet_the",
+    "hero": "Murad",
+    "name": "Tuy\u1EC7t Th\u1EBF Th\u1EA7n Binh",
+    "tier": "SSS+",
+    "buyPrice": 9e5
+  },
+  {
+    "id": "murad_thien_luan",
+    "hero": "Murad",
+    "name": "Thi\xEAn Lu\xE2n Ki\u1EBFm Th\xE1nh",
+    "tier": "SSS+",
+    "buyPrice": 9e5
+  },
+  {
+    "id": "tulen_thien_co",
+    "hero": "Tulen",
+    "name": "Thi\xEAn C\u01A1 B\u1EA1ch Tr\u1EA1ch",
+    "tier": "SSS+",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "valhein_ve_than",
+    "hero": "Valhein",
+    "name": "Th\u1EE9 Nguy\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS+",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "capheny_can_nguyen",
+    "hero": "Capheny",
+    "name": "C\xE0n Nguy\xEAn \u0110i\u1EC7n Ch\u1EE7",
+    "tier": "SSS+",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "airi_ve_than",
+    "hero": "Airi",
+    "name": "Th\u1EE9 Nguy\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS+",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "tel_ve_than",
+    "hero": "Tell'Annas",
+    "name": "Th\u1EE9 Nguy\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS+",
+    "buyPrice": 5e5,
+    "note": "H\xE0ng g\xE1nh gi\xE1, \u0111\u1ED9 hi\u1EBFm cao"
+  },
+  {
+    "id": "violet_ve_than",
+    "hero": "Violet",
+    "name": "Th\u1EE9 Nguy\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS+",
+    "buyPrice": 5e5
+  },
+  {
+    "id": "lauriel_ve_than",
+    "hero": "Lauriel",
+    "name": "Th\u1EE9 Nguy\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS+",
+    "buyPrice": 5e5
+  },
+  {
+    "id": "yena_huyen_cuu_thien",
+    "hero": "Yena",
+    "name": "Huy\u1EC1n C\u1EEDu Thi\xEAn",
+    "tier": "SSS+",
+    "buyPrice": 8e5
+  },
+  {
+    "id": "krixi_phu_thuy_tk",
+    "hero": "Krixi",
+    "name": "Ph\xF9 Th\u1EE7y Th\u1EDDi Kh\xF4ng",
+    "tier": "SSS+",
+    "buyPrice": 8e5
+  },
+  {
+    "id": "elandorr_mong_gioi",
+    "hero": "Eland'orr",
+    "name": "M\u1ED9ng Gi\u1EDBi Th\u1EA7n Ch\u1EE7",
+    "tier": "SSS+",
+    "buyPrice": 8e5
+  },
+  {
+    "id": "aya_cau_vong",
+    "hero": "Aya",
+    "name": "C\xF4ng Ch\xFAa C\u1EA7u V\u1ED3ng",
+    "tier": "SSS+",
+    "buyPrice": 8e5
+  },
+  {
+    "id": "ilumia_luong_nghi",
+    "hero": "Ilumia",
+    "name": "L\u01B0\u1EE1ng Nghi Long H\u1EADu",
+    "tier": "SSS+",
+    "buyPrice": 6e5
+  },
+  {
+    "id": "tel_lan_quang",
+    "hero": "Tell'Annas",
+    "name": "L\xE2n Quang Th\xE1nh \u0110i\u1EC7u",
+    "tier": "SSS+",
+    "buyPrice": 6e5,
+    "note": "Hi\u1EC7u \u1EE9ng \u0111\u1EB9p nh\u01B0ng t\u01B0\u1EDBng h\u01A1i out meta"
+  },
+  {
+    "id": "ryoma_ultraman",
+    "hero": "Ryoma",
+    "name": "Ultraman",
+    "tier": "Collab Anime",
+    "buyPrice": 1e6
+  },
+  {
+    "id": "paine_megumi",
+    "hero": "Paine",
+    "name": "Megumi Fushiguro",
+    "tier": "Collab Anime",
+    "buyPrice": 9e5
+  },
+  {
+    "id": "nak_killua",
+    "hero": "Nakroth",
+    "name": "Killua",
+    "tier": "Collab Anime",
+    "buyPrice": 8e5
+  },
+  {
+    "id": "bright_toshiro",
+    "hero": "Bright",
+    "name": "Toshiro Hitsugaya",
+    "tier": "Collab Anime",
+    "buyPrice": 8e5
+  },
+  {
+    "id": "biron_yuji",
+    "hero": "Biron",
+    "name": "Yuji Itadori",
+    "tier": "Collab Anime",
+    "buyPrice": 75e4
+  },
+  {
+    "id": "iggy_rimuru",
+    "hero": "Iggy",
+    "name": "Rimuru Tempest",
+    "tier": "Collab Anime",
+    "buyPrice": 75e4
+  },
+  {
+    "id": "hayate_kid",
+    "hero": "Hayate",
+    "name": "Si\xEAu \u0110\u1EA1o Ch\xEDch Kid",
+    "tier": "Collab Anime",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "nak_levi",
+    "hero": "Nakroth",
+    "name": "Levi Ackerman",
+    "tier": "Collab Anime",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "allain_kirito_v2",
+    "hero": "Allain",
+    "name": "Kirito H\u1EAFc Ki\u1EBFm S\u0129 (V2)",
+    "tier": "Collab Anime",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "butterfly_stacia",
+    "hero": "Butterfly",
+    "name": "Asuna Stacia",
+    "tier": "Collab Anime",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "krixi_tatsumaki",
+    "hero": "Krixi",
+    "name": "Tatsumaki (L\u1ED1c Xo\xE1y Kinh Ho\xE0ng)",
+    "tier": "Collab Anime",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "yan_tanjiro",
+    "hero": "Yan",
+    "name": "Tanjiro Kamado",
+    "tier": "Collab Anime",
+    "buyPrice": 7e5
+  },
+  {
+    "id": "murad_zenitsu",
+    "hero": "Murad",
+    "name": "Zenitsu Agatsuma",
+    "tier": "Collab Anime",
+    "buyPrice": 6e5
+  },
+  {
+    "id": "qi_milim",
+    "hero": "Qi",
+    "name": "Milim Nava",
+    "tier": "Collab Anime",
+    "buyPrice": 5e5
+  },
+  {
+    "id": "violet_nobara",
+    "hero": "Violet",
+    "name": "Nobara Kugisaki",
+    "tier": "Collab Anime",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "aya_cinnamoroll",
+    "hero": "Aya",
+    "name": "Cinnamoroll's Dream",
+    "tier": "Collab Anime",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "capheny_harley",
+    "hero": "Capheny",
+    "name": "Harley Quinn",
+    "tier": "Collab Anime",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "enzo_kurapika",
+    "hero": "Enzo",
+    "name": "Kurapika",
+    "tier": "Collab Anime",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "tachi_benimaru",
+    "hero": "Tachi",
+    "name": "Benimaru",
+    "tier": "Collab Anime",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "billow_okarun",
+    "hero": "Billow",
+    "name": "Okarun",
+    "tier": "Collab Anime",
+    "buyPrice": 3e5
+  },
+  {
+    "id": "errol_genos",
+    "hero": "Errol",
+    "name": "Genos",
+    "tier": "Collab Anime",
+    "buyPrice": 3e5
+  },
+  {
+    "id": "keera_nezuko",
+    "hero": "Keera",
+    "name": "Nezuko Kamado",
+    "tier": "Collab Anime",
+    "buyPrice": 3e5
+  },
+  {
+    "id": "butterfly_binh_minh",
+    "hero": "Butterfly",
+    "name": "B\xECnh Minh T\u1EADn Th\u1EBF",
+    "tier": "SSS",
+    "buyPrice": 1e6
+  },
+  {
+    "id": "tulen_chi_ton",
+    "hero": "Tulen",
+    "name": "Ch\xED T\xF4n Ki\u1EBFm Ti\xEAn",
+    "tier": "SSS",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "butterfly_phuong_cuu",
+    "hero": "Butterfly",
+    "name": "Ph\u01B0\u1EE3ng C\u1EEDu Thi\xEAn",
+    "tier": "SSS",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "tulen_than_su",
+    "hero": "Tulen",
+    "name": "Th\u1EA7n S\u1EE9 ST.L-79",
+    "tier": "SSS",
+    "buyPrice": 4e5
+  },
+  {
+    "id": "tel_tan_nien",
+    "hero": "Tell'Annas",
+    "name": "T\xE2n Ni\xEAn V\u1EC7 Th\u1EA7n",
+    "tier": "SSS",
+    "buyPrice": 4e5,
+    "note": "H\xE0ng \u0111\u1ED3 c\u1ED5 l\u01B0u ni\u1EC7m, thanh kho\u1EA3n ch\u1EADm"
+  },
+  {
+    "id": "trieu_van_long_de",
+    "hero": "Tri\u1EC7u V\xE2n",
+    "name": "Minh Trung Long \u0110\u1EBF",
+    "tier": "SSS",
+    "buyPrice": 3e5
+  },
+  {
+    "id": "bijan_long_ky",
+    "hero": "Bijan",
+    "name": "K\xECnh Thi\xEAn Long K\u1EF5",
+    "tier": "SSS",
+    "buyPrice": 3e5
+  },
+  {
+    "id": "violet_vong_nguyet",
+    "hero": "Violet",
+    "name": "V\u1ECDng Nguy\u1EC7t Long C\u01A1",
+    "tier": "SSS",
+    "buyPrice": 3e5
+  },
+  {
+    "id": "dolia_ma_khoi",
+    "hero": "Dolia",
+    "name": "M\xE3 Kh\u1EDFi Thi\xEAn Ca",
+    "tier": "SS",
+    "buyPrice": 2e5
+  },
+  {
+    "id": "lauriel_ma_dang",
+    "hero": "Lauriel",
+    "name": "M\xE3 \u0110\u1EB1ng C\u1EEDu Th\u1EBF",
+    "tier": "SS",
+    "buyPrice": 2e5
+  },
+  {
+    "id": "tel_than_su",
+    "hero": "Tell'Annas",
+    "name": "Th\u1EA7n S\u1EE9 F.E.E-X1",
+    "tier": "SSS",
+    "buyPrice": 1e5,
+    "note": "SS \u0111\u1EDDi \u0111\u1EA7u, t\xEDnh ph\u1EE5 c\u1ED9ng th\xEAm"
+  }
+];
+const DEFAULT_SKIN_REVIEWS = {
+  hayate_ve_than: "H\xE0ng g\xE1nh acc top \u0111\u1EA7u, 2 d\u1EA1ng xanh-\u0111\u1ECF, d\u1EC5 b\xE1n",
+  hayate_tu_di_thanh_de: "H\xE0ng VIP Hayate c\u1EF1c ch\u1EA5t, hi\u1EC7u \u1EE9ng tu di n\u1ED5i b\u1EADt",
+  ryoma_ultraman: "Collab c\u1EF1c hi\u1EBFm, gi\u1EEF gi\xE1 t\u1ED1t",
+  nak_bach_dien: "Qu\u1ED1c d\xE2n \u0111i r\u1EEBng, g\u1ECDn m\u01B0\u1EE3t, thanh kho\u1EA3n c\u1EF1c nhanh",
+  nak_quy_thuong: "Hi\u1EC7u \u1EE9ng ch\xE1y, fan Nakroth s\u0103n nhi\u1EC1u",
+  nak_ve_than: "H\xE0ng qu\u1ED1c d\xE2n, ra l\xE2u v\u1EABn c\u1EF1c d\u1EC5 b\xE1n",
+  murad_thien_luan: "H\xE0ng g\xE1nh gi\xE1, ki\u1EBFm kh\xED m\u01B0\u1EE3t tay",
+  murad_tuyet_the: "Top 1 Murad, hi\u1EC7u \u1EE9ng ki\u1EBFm tr\u1EADn c\u1EF1c b\xE9n",
+  tulen_thien_co: "H\xE0ng g\xE1nh acc, ph\xE1p s\u01B0 qu\u1ED1c d\xE2n d\u1EC5 b\xE1n",
+  valhein_ve_than: "D\xF2ng Th\u1EE9 Nguy\xEAn, hi\u1EC7u \u1EE9ng n\u1ED5i b\u1EADt",
+  airi_ve_than: "Th\u1EE9 Nguy\xEAn \u0111\u1EB9p, d\u1EC5 k\xE9o gi\xE1 acc",
+  violet_ve_than: "Th\u1EE9 Nguy\xEAn \u0111\u1EDDi \u0111\u1EA7u, gi\xE1 \u1ED5n \u0111\u1ECBnh",
+  lauriel_ve_than: "Th\u1EE9 Nguy\xEAn \u0111\u1EB9p nh\u01B0ng \u0111\xE3 h\u01A1i qua th\u1EDDi",
+  paine_megumi: "Collab JJK hot, s\xE1t th\u1EE7 d\u1EC5 thanh kho\u1EA3n",
+  nak_killua: "Collab Hunter x Hunter, t\u1EC7p fan l\u1EDBn",
+  bright_toshiro: "Collab Bleach \u0111\u1EB9p, hi\u1EC7u \u1EE9ng b\u0103ng n\xE9t",
+  biron_yuji: "Collab JJK n\u1ED5i b\u1EADt, k\xE9o gi\xE1 t\u1ED1t",
+  iggy_rimuru: "Collab Slime hot, hi\u1EC7u \u1EE9ng s\xE1ng",
+  hayate_kid: "Collab Conan nh\u1EADn di\u1EC7n m\u1EA1nh, c\xF3 ng\u01B0\u1EDDi s\u0103n th\u1EADt",
+  nak_levi: "Collab AoT, fan anime s\u0103n r\xE1o ri\u1EBFt",
+  allain_kirito_v2: "Collab SAO V2 hi\u1EC7u \u1EE9ng m\u01B0\u1EE3t, gi\u1EEF gi\xE1 t\u1ED1t",
+  bf_stacia: "Collab SAO \u0111\u1EB9p, m\u01B0\u1EE3t h\u01A1n b\u1EADc 5",
+  krixi_tatsumaki: "Collab One Punch Man, ph\xE1p s\u01B0 d\u1EC5 ch\u01A1i d\u1EC5 b\xE1n",
+  yan_tanjiro: "Collab Kimetsu no Yaiba, hi\u1EC7u \u1EE9ng ch\xE1y",
+  murad_zenitsu: "Collab Kimetsu, l\u01B0\u1EDBt s\xE9t \xEAm tay",
+  qi_milim: "Collab Slime, t\u1EA1o h\xECnh \u0111\u1EB9p",
+  violet_nobara: "Collab JJK, s\u1EF1 ki\u1EC7n ra r\u1EBB n\xEAn kh\xF3 gi\u1EEF gi\xE1 cao",
+  tachi_benimaru: "T\u1EA1o h\xECnh ng\u1EA7u nh\u01B0ng t\u01B0\u1EDBng h\u01A1i k\xE9n ng\u01B0\u1EDDi ch\u01A1i",
+  enzo_kurapika: "Collab \u0111\u1EB9p, k\xE9n tay ng\u01B0\u1EDDi ch\u01A1i Enzo",
+  keera_nezuko: "Collab d\u1EC5 th\u01B0\u01A1ng, gi\xE1 m\u1EC1m d\u1EC5 ti\u1EBFp c\u1EADn",
+  errol_genos: "Collab One Punch Man, gi\xE1 ph\u1ED5 th\xF4ng",
+  bf_binh_minh: "B\u1EADc 5 t\u1ED1n ~8-10k QH, k\xE9o gi\xE1 acc m\u1EA1nh",
+  wukong_nhoc_ti: "B\u1EADc 5 ch\u1ECBu chi, hi\u1EC7u \u1EE9ng g\xF5 \u0111\xE3 m\u1EAFt",
+  yena_huyen_cuu: "SSS \u0111\u1EB9p, m\u01B0\u1EE3t tay cho d\xE2n \u0111i Top",
+  krixi_phu_thuy: "SSS ph\xE1p s\u01B0 qu\u1ED1c d\xE2n, thanh kho\u1EA3n t\u1ED1t",
+  eland_mong_gioi: "SSS hi\u1EC7u \u1EE9ng m\xE3n nh\xE3n, gi\u1EEF gi\xE1 t\u1ED1t",
+  aya_cau_vong: "SSS tr\u1EE3 th\u1EE7 \u0111\u01B0\u1EE3c t\u1EC7p kh\xE1ch n\u1EEF c\u1EF1c chu\u1ED9ng",
+  capheny_can_nguyen: "SSS x\u1EA1 th\u1EE7 \u0111\u1EB9p, b\u1EAFn m\u01B0\u1EE3t tay",
+  ilumia_luong_nghi: "SSS Song Long c\u1EF1c uy nghi\xEAm, d\u1EC5 ch\u1ED1t kh\xE1ch n\u1EEF",
+  tel_lan_quang: "Hi\u1EC7u \u1EE9ng \u0111\u1EB9p nh\u01B0ng t\u01B0\u1EDBng h\u01A1i out meta",
+  bf_phuong_cuu: "\u0110\u1EB9p m\u01B0\u1EE3t nh\u01B0ng t\u01B0\u1EDBng \xEDt hot meta h\u01A1n tr\u01B0\u1EDBc",
+  tulen_kiem_tien: "\u0110\u1ED3 c\u1ED5 h\u1EBFt th\u1EDDi, G\xE0 R\xE1n x\u1EA3 kho nhi\u1EC1u \u0111\u1EE3t",
+  raz_bao_vu: "\u0110\u1ED3 c\u1ED5 \u0111\u1EB9p nh\u01B0ng hi\u1EC7u \u1EE9ng \u0111\xE3 \u0111u\u1ED1i h\u01A1n \u0111\u1EDDi m\u1EDBi",
+  tel_tan_nien: "H\xE0ng \u0111\u1ED3 c\u1ED5 l\u01B0u ni\u1EC7m, thanh kho\u1EA3n ch\u1EADm",
+  trieuvan_long_de: "H\xE0ng 3S \u0111\u1ED9n, hi\u1EC7u \u1EE9ng m\u1EDD nh\u1EA1t",
+  bijan_long_ky: "H\xE0ng 3S \u0111\u1ED9n, t\u01B0\u1EDBng k\xE9n ng\u01B0\u1EDDi ch\u01A1i",
+  violet_vong_nguyet: "H\xE0ng 3S \u0111\u1ED9n, \xEDt ng\u01B0\u1EDDi ch\u1EE7 \u0111\u1ED9ng s\u0103n",
+  aya_cinnamoroll: "Collab Sanrio d\u1EC5 th\u01B0\u01A1ng, kh\xE1ch n\u1EEF r\u1EA5t th\xEDch",
+  capheny_harley: "Collab DC hi\u1EBFm, hi\u1EC7u \u1EE9ng vui m\u1EAFt",
+  airi_bich_hai: "SS H\u1EEFu H\u1EA1n \u0111\u1EB9p, m\u01B0\u1EE3t tay",
+  billow_okarun: "Collab Dandadan t\u1ED1c \u0111\u1ED9 cao, t\u1EA1o h\xECnh ngh\u1ECBch ng\u1EE3m",
+  murad_chi_ton: "SS qu\u1ED1c d\xE2n m\u01B0\u1EE3t tay, d\u1EC5 m\u1EDF r\u01B0\u01A1ng n\xEAn gi\xE1 ph\u1ED5 th\xF4ng",
+  dolia_ma_khoi: "SS m\u1EDBi \u0111\u1EB9p m\u1EAFt, tr\u1EE3 th\u1EE7 d\u1EC5 ch\u01A1i",
+  lauriel_ma_dang: "SS hi\u1EC7u \u1EE9ng s\xE1ng, ph\xE1p s\u01B0 \u0111\u01B0\u1EE3c \u01B0a chu\u1ED9ng",
+  murad_sieu_viet: "Skin huy\u1EC1n tho\u1EA1i c\u1EE7a Murad, l\u01B0\u1EDBt \xEAm tay",
+  hayate_kimono: "SS c\u1ED5 phong \u0111\u1EB9p, gi\xE1 d\u1EC5 ti\u1EBFp c\u1EADn",
+  tel_than_su: "SS c\xF4ng ngh\u1EC7 \u0111\u1EDDi c\u0169, gi\xE1 b\xECnh d\xE2n"
+};
+function getSkinReview(skin2) {
+  if (!skin2) return "";
+  if (typeof skin2.note === "string" && skin2.note.trim()) return skin2.note.trim();
+  if (DEFAULT_SKIN_REVIEWS[skin2.id]) return DEFAULT_SKIN_REVIEWS[skin2.id];
+  if (skin2.tier === "SSS+") return "H\xE0ng SSS+ g\xE1nh gi\xE1 m\u1EA1nh, d\u1EC5 thanh kho\u1EA3n";
+  if (skin2.tier === "Collab Anime") return "Skin Collab Anime h\u1EEFu h\u1EA1n, t\u1EC7p fan s\u0103n nhi\u1EC1u";
+  if (skin2.tier === "SSS") return "Skin SSS hi\u1EC7u \u1EE9ng n\u1ED5i b\u1EADt, k\xE9o gi\xE1 acc t\u1ED1t";
+  return "Skin SS \u0111\u1EB9p, t\u0103ng \u0111\u1ED9 d\xE0y kho \u0111\u1ED3";
+}
+function longestCommonSubstringLen(a, b) {
+  if (!a || !b) return 0;
+  const m = a.length;
+  const n = b.length;
+  let maxLen = 0;
+  let prev = new Array(n + 1).fill(0);
+  let curr = new Array(n + 1).fill(0);
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      if (a[i - 1] === b[j - 1]) {
+        curr[j] = prev[j - 1] + 1;
+        if (curr[j] > maxLen) maxLen = curr[j];
+      } else {
+        curr[j] = 0;
+      }
+    }
+    const tmp = prev;
+    prev = curr;
+    curr = tmp;
+    curr.fill(0);
+  }
+  return maxLen;
+}
+function levenshteinDistance(a, b) {
+  if (a === b) return 0;
+  const m = a.length;
+  const n = b.length;
+  if (m === 0) return n;
+  if (n === 0) return m;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  let curr = new Array(n + 1);
+  for (let i = 1; i <= m; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    const tmp = prev;
+    prev = curr;
+    curr = tmp;
+  }
+  return prev[n];
+}
+function hasFuzzy8CharMatch(sourceCompact, targetCompact) {
+  if (!sourceCompact || !targetCompact) return false;
+  if (longestCommonSubstringLen(sourceCompact, targetCompact) >= 8) return true;
+  const win = 8;
+  if (sourceCompact.length < win - 1 || targetCompact.length < win) return false;
+  for (let i = 0; i <= targetCompact.length - win; i++) {
+    const sub = targetCompact.slice(i, i + win);
+    for (let candLen = win - 1; candLen <= win + 1; candLen++) {
+      if (sourceCompact.length < candLen) continue;
+      for (let j = 0; j <= sourceCompact.length - candLen; j++) {
+        const cand = sourceCompact.slice(j, j + candLen);
+        if (levenshteinDistance(sub, cand) <= 1) return true;
+      }
+    }
+  }
+  return false;
+}
+function hasTruncatedPrefixMatch(sourceCompact, targetCompact, hasHero) {
+  const minLen = hasHero ? 5 : 7;
+  if (!sourceCompact || sourceCompact.length < minLen || !targetCompact) return false;
+  if (targetCompact.startsWith(sourceCompact)) return true;
+  const prefixLen = Math.min(targetCompact.length, sourceCompact.length);
+  const targetPrefix = targetCompact.slice(0, prefixLen);
+  if (levenshteinDistance(sourceCompact, targetPrefix) <= 1) return true;
+  if (prefixLen + 1 <= targetCompact.length) {
+    if (levenshteinDistance(sourceCompact, targetCompact.slice(0, prefixLen + 1)) <= 1) {
+      return true;
+    }
+  }
+  return false;
+}
+function isHeroMatched(normHeroPart, normCatalogHero) {
+  const compactPart = normHeroPart.replace(/\s+/g, "");
+  const compactHero = normCatalogHero.replace(/\s+/g, "");
+  if (!compactPart || !compactHero) return false;
+  if (compactPart === compactHero) return true;
+  if (normCatalogHero === "nakroth" && (compactPart === "nak" || compactPart.includes("nakrot"))) return true;
+  if (normCatalogHero === "butterfly" && (compactPart === "bf" || compactPart.includes("butter"))) return true;
+  if (normCatalogHero === "tel annas" && (compactPart === "tel" || compactPart === "tell" || compactPart.includes("telan"))) return true;
+  if (normCatalogHero === "eland orr" && compactPart.includes("eland")) return true;
+  if (normCatalogHero === "ngo khong" && (compactPart.includes("ngokhong") || compactPart.includes("wukong"))) return true;
+  if (normCatalogHero === "trieu van" && compactPart.includes("trieuvan")) return true;
+  if (normCatalogHero === "capheny" && (compactPart === "cap" || compactPart.includes("caphen"))) return true;
+  if (normCatalogHero === "allain" && (compactPart === "alan" || compactPart.includes("allai"))) return true;
+  if (normCatalogHero === "keera" && (compactPart === "kerra" || compactPart === "kera")) return true;
+  if (normCatalogHero === "ilumia" && (compactPart === "illumia" || compactPart.includes("ilumi"))) return true;
+  if (normCatalogHero === "biron" && (compactPart === "byron" || compactPart === "birn")) return true;
+  if (normCatalogHero === "billow" && (compactPart === "bilow" || compactPart.includes("billo"))) return true;
+  if (normCatalogHero === "lauriel" && (compactPart === "laurel" || compactPart.includes("lauri"))) return true;
+  if (compactHero.length >= 4 && levenshteinDistance(compactPart, compactHero) <= 1) {
+    return true;
+  }
+  if (compactHero.length >= 5 && Math.abs(compactPart.length - compactHero.length) <= 2) {
+    return longestCommonSubstringLen(compactPart, compactHero) >= compactHero.length - 1;
+  }
+  return false;
+}
+const SKIN_GAME_ALIASES = {
+  ryoma_ultraman: ["ultraman"],
+  paine_megumi: ["megumi fushiguro", "fushiguro megumi", "megumi"],
+  nak_killua: ["killua", "killua zoldyck"],
+  bright_toshiro: ["toshiro hitsugaya", "hitsugaya toshiro", "toshiro"],
+  biron_yuji: ["yuji itadori", "itadori yuji", "yuji"],
+  iggy_rimuru: ["rimuru tempest", "tempest rimuru", "rimuru"],
+  hayate_kid: ["sieu dao chich kid", "sieu trom kaito kid", "kaito kid", "dao chich kid", "kid"],
+  nak_levi: ["levi", "doi truong levi", "levi ackerman"],
+  allain_kirito_v2: ["kirito hac kiem si", "hac kiem si kirito", "kirito v2", "kirito"],
+  bf_stacia: ["stacia", "asuna stacia", "nu than sang the stacia", "nu than stacia", "asuna"],
+  krixi_tatsumaki: ["tatsumaki", "loc xoay kinh hoang"],
+  yan_tanjiro: ["tanjiro kamado", "kamado tanjiro", "tanjiro"],
+  murad_zenitsu: ["zenitsu agatsuma", "agatsuma zenitsu", "zenitsu"],
+  qi_milim: ["milim nava", "nava milim", "milim"],
+  violet_nobara: ["nobara kugisaki", "kugisaki nobara", "nobara"],
+  tachi_benimaru: ["benimaru"],
+  enzo_kurapika: ["kurapika"],
+  keera_nezuko: ["nezuko kamado", "kamado nezuko", "nezuko"],
+  errol_genos: ["genos"],
+  hayate_tu_di_thanh_de: ["tu di thanh de", "tu di"],
+  wukong_nhoc_ti: ["nhoc ti ba dao", "nhoc ti"],
+  aya_cinnamoroll: ["cinnamoroll"],
+  capheny_harley: ["harley quinn", "harley"],
+  billow_okarun: ["okarun"],
+  murad_sieu_viet: ["sieu viet"],
+  hayate_kimono: ["kimono"],
+  tel_than_su: ["than su st l 79", "than su stl 79", "than su stl79", "than su"]
+};
+function splitHeroAndSkin(entry, catalog) {
+  let rawHero = "";
+  let rawSkin = "";
+  if (entry && typeof entry === "object") {
+    rawHero = String(entry.hero || "");
+    rawSkin = String(entry.skin || "");
+  } else {
+    const rawLine = String(entry || "");
+    if (rawLine.includes("|")) {
+      const [h, ...rest] = rawLine.split("|");
+      rawHero = h;
+      rawSkin = rest.join(" ");
+    } else {
+      rawSkin = rawLine;
+    }
+  }
+  const isTruncated = /(\.\.\.|…|\.\.)\s*$/.test(rawSkin.trim());
+  let heroPart = normalizeVi(rawHero);
+  let skinPart = normalizeVi(rawSkin);
+  if (heroPart && skinPart.startsWith(`${heroPart} `)) {
+    skinPart = skinPart.slice(heroPart.length).trim();
+  }
+  if (!heroPart && skinPart) {
+    const uniqueHeroes = Array.from(new Set(catalog.map((s) => normalizeVi(s.hero)))).sort(
+      (a, b) => b.length - a.length
+    );
+    for (const h of uniqueHeroes) {
+      if (skinPart === h) {
+        return { heroPart: h, skinPart: "", isTruncated };
+      }
+      if (skinPart.startsWith(`${h} `)) {
+        return { heroPart: h, skinPart: skinPart.slice(h.length).trim(), isTruncated };
+      }
+    }
+  }
+  return { heroPart, skinPart, isTruncated };
+}
+function matchSkinFromEntry(entry, catalog) {
+  const { heroPart, skinPart, isTruncated } = splitHeroAndSkin(entry, catalog);
+  const compactSkin = skinPart.replace(/\s+/g, "");
+  if (!skinPart || compactSkin.length < 2 || compactSkin.length > 14) return null;
+  const heroMatchesAnyCatalogHero = heroPart && catalog.some((s) => isHeroMatched(heroPart, normalizeVi(s.hero)));
+  const skinTokens = skinPart.split(" ").filter((w) => w.length >= 2);
+  let bestMatch = null;
+  let bestScore = 0;
+  for (const skin2 of catalog) {
+    const normHero = normalizeVi(skin2.hero);
+    const cleanNameRaw = String(skin2.name || "").replace(/\([^)]*\)/g, " ");
+    const normName = normalizeVi(cleanNameRaw);
+    const compactName = normName.replace(/\s+/g, "");
+    const nameTokens = normName.split(" ").filter((w) => w.length >= 2);
+    const isSharedName = normName.includes("thu nguyen ve than") || normName === "sieu viet";
+    const hasHero = heroPart ? isHeroMatched(heroPart, normHero) : false;
+    if (heroMatchesAnyCatalogHero && !hasHero) continue;
+    if (!heroPart && isSharedName) continue;
+    if (skin2.id === "allain_kirito_v2") {
+      const hasKiritoKeyword = compactSkin.includes("kirito") || compactSkin.includes("hackiem") || compactSkin.includes("kiem");
+      if (!hasKiritoKeyword) continue;
+    }
+    const skinLcs = longestCommonSubstringLen(compactSkin, compactName);
+    let score = 0;
+    if (compactSkin === compactName && (hasHero || !isSharedName)) {
+      score = 130;
+    } else if (hasHero && compactName.length >= 8 && hasFuzzy8CharMatch(compactSkin, compactName)) {
+      score = 105 + Math.min(20, Math.max(0, skinLcs - 8));
+    } else if (isTruncated && hasTruncatedPrefixMatch(compactSkin, compactName, hasHero)) {
+      score = 104;
+    } else if (hasHero && compactSkin.length >= 2) {
+      if (hasTruncatedPrefixMatch(compactSkin, compactName, true)) {
+        score = 103;
+      } else if (nameTokens.length >= 2 && skinTokens.length >= 2) {
+        const matchedWords = nameTokens.filter(
+          (nt) => skinTokens.some((st) => st === nt || nt.length >= 4 && levenshteinDistance(st, nt) <= 1)
+        );
+        const ratio = matchedWords.length / nameTokens.length;
+        if (matchedWords.length >= 2 && ratio >= 0.65) {
+          score = 100 + Math.round(ratio * 15);
+        }
+      } else if (compactName.length < 8) {
+        const exactShortWord = new RegExp(`\\b${normName}\\b`).test(skinPart);
+        if (exactShortWord || levenshteinDistance(compactSkin, compactName) <= 1) {
+          score = 108;
+        }
+      }
+    }
+    if (score === 0 && SKIN_GAME_ALIASES[skin2.id]) {
+      for (const alias of SKIN_GAME_ALIASES[skin2.id]) {
+        const compactAlias = alias.replace(/\s+/g, "");
+        if (!hasHero && compactAlias.length < 7) continue;
+        if (compactSkin === compactAlias || hasHero && compactAlias.length >= 8 && hasFuzzy8CharMatch(compactSkin, compactAlias) || isTruncated && hasTruncatedPrefixMatch(compactSkin, compactAlias, hasHero) || hasHero && new RegExp(`\\b${alias}\\b`).test(skinPart) || hasHero && compactAlias.length >= 5 && levenshteinDistance(compactSkin, compactAlias) <= 1) {
+          score = 104;
+          break;
+        }
+      }
+    }
+    if (hasHero && score === 0) {
+      const prefixTarget = compactName.slice(0, compactSkin.length);
+      if (compactSkin.length >= 2 && compactSkin.length <= 7 && prefixTarget.length === compactSkin.length && levenshteinDistance(compactSkin, prefixTarget) <= 1) {
+        score = 101;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = skin2;
+    }
+  }
+  return skin.tier === "SS" ? "Skin SS \u0111\u1EB9p, t\u0103ng \u0111\u1ED9 d\xE0y kho \u0111\u1ED3" : "Skin SS \u0111\u1EB9p, t\u0103ng \u0111\u1ED9 d\xE0y kho \u0111\u1ED3";
+}
+const ZALO_DISPLAY = "039.8386.678";
+function PricingNotice({ compact = false }) {
+  const t = compact ? "text-xs" : "text-sm";
+  return /* @__PURE__ */ React.createElement("div", { className: "rounded-2xl border border-amber-300 bg-amber-50/80 p-3.5 sm:p-4 text-left space-y-2" }, /* @__PURE__ */ React.createElement("p", { className: `${t} font-semibold text-slate-800 leading-relaxed` }, "B\xEAn m\xECnh \u0111\u1ECBnh gi\xE1 c\xE1c skin ", /* @__PURE__ */ React.createElement("strong", null, "SSS"), ", ", /* @__PURE__ */ React.createElement("strong", null, "SSS+"), ", ", /* @__PURE__ */ React.createElement("strong", null, "Collab Anime"), ", ", /* @__PURE__ */ React.createElement("strong", null, "SS+ h\u1EEFu h\u1EA1n"), ". Anh em mu\u1ED1n chi ti\u1EBFt c\u1EA3 ph\u1EA7n skin SS b\xECnh th\u01B0\u1EDDng th\xEC ib Zalo m\xECnh h\u1ED7 tr\u1EE3 to\xE0n di\u1EC7n nh\xE9."), /* @__PURE__ */ React.createElement("p", { className: `${t} font-semibold text-slate-800 leading-relaxed` }, "Zalo ", /* @__PURE__ */ React.createElement("strong", null, ZALO_DISPLAY), " (", SHOP_INFO.zaloOwner, ")."), /* @__PURE__ */ React.createElement("p", { className: `${t} font-bold text-rose-700 leading-relaxed` }, "\u26A0\uFE0F Web \u0111\u1ECBnh gi\xE1 acc mang t\xEDnh ch\u1EA5t tham kh\u1EA3o gi\xE1. Anh em c\u1EA7n chi ti\u1EBFt th\xEC h\xE3y li\xEAn h\u1EC7 m\xECnh."), /* @__PURE__ */ React.createElement(
+    "a",
+    {
+      href: SHOP_INFO.zaloLink,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      onClick: (e) => {
+        e.preventDefault();
+        openExternal(SHOP_INFO.zaloLink);
+      },
+      className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading font-extrabold text-xs sm:text-sm shadow-xs"
+    },
+    /* @__PURE__ */ React.createElement("span", null, "\u{1F4AC}"),
+    /* @__PURE__ */ React.createElement("span", null, "Ib Zalo ", SHOP_INFO.zaloOwner)
+  ));
+}
+function App() {
+  const [user, setUser] = useState(null);
+  const [pngPreview, setPngPreview] = useState("");
+  const [showGuide, setShowGuide] = useState(false);
+  const [cloudStatus, setCloudStatus] = useState("\u0110ang k\u1EBFt n\u1ED1i \u0111\xE1m m\xE2y...");
+  const [skinCatalog, setSkinCatalog] = useState(DEFAULT_56_SKINS);
+  const [lastSavedAt, setLastSavedAt] = useState("\u0110ang t\u1EA3i t\u1EEB \u0111\xE1m m\xE2y...");
+  const [isAdminAuth, setIsAdminAuth] = useState(false);
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPass, setLoginPass] = useState("");
+  const [loginErr, setLoginErr] = useState("");
+  const [selectedSkinIds, setSelectedSkinIds] = useState([]);
+  const [mainTierFilter, setMainTierFilter] = useState("ALL");
+  const [mainSearch, setMainSearch] = useState("");
+  const [vipLevel, setVipLevel] = useState(0);
+  const [totalHeroes, setTotalHeroes] = useState(0);
+  const [totalSkinsCount, setTotalSkinsCount] = useState(0);
+  const [remainQH, setRemainQH] = useState(0);
+  const [scrollsCount, setScrollsCount] = useState(0);
+  const [phoneStatus, setPhoneStatus] = useState("clean");
+  const [mailStatus, setMailStatus] = useState("clean");
+  const [fbStatus, setFbStatus] = useState("clean");
+  const [infoNote, setInfoNote] = useState("");
+  const [showAdminModal, setShowAdminModal] = useState(false);
+  const [toastMsg, setToastMsg] = useState("");
+  const [adminTierFilter, setAdminTierFilter] = useState("ALL");
+  const [adminSearch, setAdminSearch] = useState("");
+  const [editingSkinId, setEditingSkinId] = useState(null);
+  const [editingHeroVal, setEditingHeroVal] = useState("");
+  const [editingNameVal, setEditingNameVal] = useState("");
+  const [editingTierVal, setEditingTierVal] = useState("SSS+");
+  const [editingPriceVal, setEditingPriceVal] = useState("");
+  const [editingNoteVal, setEditingNoteVal] = useState("");
+  const [newSkinHero, setNewSkinHero] = useState("");
+  const [newSkinName, setNewSkinName] = useState("");
+  const [newSkinTier, setNewSkinTier] = useState("SSS+");
+  const [newSkinPrice, setNewSkinPrice] = useState("700000");
+  const [newSkinNote, setNewSkinNote] = useState("");
+  const [showBackupBox, setShowBackupBox] = useState(false);
+  const [backupCodeInput, setBackupCodeInput] = useState("");
+  const toastTimerRef = useRef(null);
+  const showToast = (msg) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(""), 3200);
+  };
+  useEffect(() => {
+    if (!auth) {
+      setCloudStatus("Ch\u1EBF \u0111\u1ED9 ngo\u1EA1i tuy\u1EBFn (ch\u01B0a c\u1EA5u h\xECnh \u0111\xE1m m\xE2y)");
+      return;
+    }
+    const initAuth = async () => {
+      try {
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error("L\u1ED7i x\xE1c th\u1EF1c \u0111\u1ED3ng b\u1ED9:", err);
+        setCloudStatus("L\u1ED7i k\u1EBFt n\u1ED1i \u0111\u1ED3ng b\u1ED9");
+      }
+    };
+    initAuth();
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
+  useEffect(() => {
+    if (!user || !db) return;
+    const catalogRef = doc(
+      db,
+      "artifacts",
+      appId,
+      "public",
+      "data",
+      "shopduc37_config",
+      "skin_catalog"
+    );
+    const unsubCatalog = onSnapshot(
+      catalogRef,
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Array.isArray(data.skins) && data.skins.length > 0) {
+            setSkinCatalog(data.skins);
+          }
+          if (data.updatedAt) {
+            setLastSavedAt(data.updatedAt);
+          }
+        } else {
+          setLastSavedAt("Kho m\u1EB7c \u0111\u1ECBnh (ch\u01B0a s\u1EEDa)");
+        }
+        setCloudStatus("\u0110\xE3 \u0111\u1ED3ng b\u1ED9 \u0111\xE1m m\xE2y tr\u1EF1c tuy\u1EBFn");
+      },
+      (err) => {
+        console.error("L\u1ED7i t\u1EA3i kho skin:", err);
+        setCloudStatus("Kh\xF4ng th\u1EC3 t\u1EA3i kho tr\u1EF1c tuy\u1EBFn");
+      }
+    );
+    return () => {
+      unsubCatalog();
+    };
+  }, [user]);
+  const persistCatalogNow = async (nextCatalog) => {
+    const nowStr = getNowTimeStr();
+    setLastSavedAt(nowStr);
+    if (!user || !db) {
+      showToast("Ch\u01B0a k\u1EBFt n\u1ED1i xong \u0111\xE1m m\xE2y, vui l\xF2ng \u0111\u1EE3i 2 gi\xE2y r\u1ED3i th\u1EED l\u1EA1i!");
+      return false;
+    }
+    try {
+      const catalogRef = doc(
+        db,
+        "artifacts",
+        appId,
+        "public",
+        "data",
+        "shopduc37_config",
+        "skin_catalog"
+      );
+      await setDoc(catalogRef, {
+        skins: nextCatalog,
+        updatedAt: nowStr,
+        updatedBy: user.uid
+      });
+      setCloudStatus("\u0110\xE3 \u0111\u1ED3ng b\u1ED9 \u0111\xE1m m\xE2y tr\u1EF1c tuy\u1EBFn");
+      return true;
+    } catch (err) {
+      console.error("L\u1ED7i l\u01B0u \u0111\xE1m m\xE2y:", err);
+      showToast("L\u1ED7i khi l\u01B0u l\xEAn \u0111\xE1m m\xE2y, vui l\xF2ng th\u1EED l\u1EA1i!");
+      return false;
+    }
+  };
+  useEffect(() => {
+    setSelectedSkinIds((prev) => prev.filter((id) => skinCatalog.some((s) => s.id === id)));
+  }, [skinCatalog]);
+  useEffect(() => {
+    if (isAdminAuth) return;
+    const handleContextMenu = (e) => {
+      if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+        e.preventDefault();
+      }
+    };
+    const handleKeyDown = (e) => {
+      const k = e.key ? e.key.toLowerCase() : "";
+      if (e.key === "F12" || e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(k) || e.ctrlKey && ["u", "s"].includes(k)) {
+        e.preventDefault();
+      }
+    };
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isAdminAuth]);
+  const selectedSkins = useMemo(
+    () => skinCatalog.filter((s) => selectedSkinIds.includes(s.id)),
+    [skinCatalog, selectedSkinIds]
+  );
+  const hasInfoIssue = phoneStatus !== "clean" || mailStatus !== "clean" || fbStatus !== "clean";
+  const valuation = useMemo(() => {
+    const skinsTotal = selectedSkins.reduce((sum, s) => sum + (Number(s.buyPrice) || 0), 0);
+    const qhValue = remainQH > 0 ? Math.round(remainQH / 2 * 500) : 0;
+    const scrollsValue = scrollsCount > 0 ? Math.round(scrollsCount * 1500) : 0;
+    const thickBonus = totalSkinsCount >= 300 ? Math.round((totalSkinsCount - 250) * 1500) : 0;
+    const rawTotal = skinsTotal + qhValue + scrollsValue + thickBonus;
+    const minRange = rawTotal > 0 ? Math.round(rawTotal * 0.95 / 1e4) * 1e4 : 0;
+    const maxRange = rawTotal > 0 ? Math.round(rawTotal * 1.05 / 1e4) * 1e4 : 0;
+    const resalePrice = rawTotal > 0 ? Math.round(rawTotal * 1.3 / 1e4) * 1e4 : 0;
+    const profit = Math.max(0, resalePrice - rawTotal);
+    return {
+      skinsTotal,
+      qhValue,
+      scrollsValue,
+      thickBonus,
+      rawTotal,
+      minRange,
+      maxRange,
+      resalePrice,
+      profit
+    };
+  }, [selectedSkins, remainQH, scrollsCount, totalSkinsCount]);
+  const filteredMainSkins = useMemo(() => {
+    const q = normalizeVi(mainSearch);
+    return skinCatalog.filter((s) => {
+      if (mainTierFilter !== "ALL" && s.tier !== mainTierFilter) return false;
+      if (!q) return true;
+      return normalizeVi(`${s.hero} ${s.name} ${s.tier}`).includes(q);
+    });
+  }, [skinCatalog, mainTierFilter, mainSearch]);
+  const filteredAdminSkins = useMemo(() => {
+    const q = normalizeVi(adminSearch);
+    return skinCatalog.filter((s) => {
+      if (adminTierFilter !== "ALL" && s.tier !== adminTierFilter) return false;
+      if (!q) return true;
+      return normalizeVi(`${s.hero} ${s.name} ${s.tier}`).includes(q);
+    });
+  }, [skinCatalog, adminTierFilter, adminSearch]);
+  const toggleSkin = (id) => {
+    setSelectedSkinIds(
+      (prev) => prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+  const handleLoadDemoAcc = () => {
+    const demoIds = [
+      "hayate_ve_than",
+      "nak_bach_dien",
+      "hayate_kid",
+      "nak_levi"
+    ].filter((id) => skinCatalog.some((s) => s.id === id));
+    setSelectedSkinIds(demoIds);
+    setVipLevel(8);
+    setTotalHeroes(87);
+    setTotalSkinsCount(123);
+    setRemainQH(2700);
+    setScrollsCount(185);
+    setPhoneStatus("clean");
+    setMailStatus("clean");
+    setFbStatus("clean");
+    setInfoNote("");
+    showToast("\u0110\xE3 n\u1EA1p d\u1EEF li\u1EC7u Acc m\u1EABu \u0111\u1EC3 b\u1EA1n xem th\u1EED!");
+  };
+  const handleClearAll = () => {
+    setSelectedSkinIds([]);
+    setVipLevel(0);
+    setTotalHeroes(0);
+    setTotalSkinsCount(0);
+    setRemainQH(0);
+    setScrollsCount(0);
+    setPhoneStatus("clean");
+    setMailStatus("clean");
+    setFbStatus("clean");
+    setInfoNote("");
+    showToast("\u0110\xE3 l\xE0m m\u1EDBi to\xE0n b\u1ED9 b\u1EA3ng \u0111\u1ECBnh gi\xE1.");
+  };
+  const buildSummaryText = () => {
+    const infoLines = [
+      `- S\u0110T: ${phoneStatus === "clean" ? "Ch\xEDnh ch\u1EE7 / Tr\u1EAFng s\u1ED1" : "M\u1EA5t S\u0110T (C\u1EA7n h\u1ED7 tr\u1EE3)"}`,
+      `- Mail: ${mailStatus === "clean" ? "Ch\xEDnh ch\u1EE7 / Tr\u1EAFng mail" : "M\u1EA5t Mail / Mail \u1EA3o (C\u1EA7n h\u1ED7 tr\u1EE3)"}`,
+      `- FB: ${fbStatus === "clean" ? "FB ch\xEDnh ch\u1EE7 / Tr\u1EAFng FB" : fbStatus === "ava_fixed" ? "C\u1ED1 \u0111\u1ECBnh Ava / Ph\u1EDF b\xF2 s\u1EA1ch (C\u1EA7n h\u1ED7 tr\u1EE3)" : "D\xEDnh FB s\u1ED1ng (C\u1EA7n h\u1ED7 tr\u1EE3)"}`
+    ];
+    if (infoNote.trim()) infoLines.push(`- Ghi ch\xFA th\xEAm: ${infoNote.trim()}`);
+    const skinText = selectedSkins.length ? selectedSkins.map((s, idx) => `  ${idx + 1}. [${s.hero}] ${s.name} (${s.tier}): ${formatVnd(s.buyPrice)}`).join("\n") : "  (Ch\u01B0a ch\u1ECDn trang ph\u1EE5c)";
+    return [
+      `=== PHI\u1EBEU \u0110\u1ECANH GI\xC1 ACC \u2022 ${SHOP_INFO.name} ===`,
+      `\u2022 Th\xF4ng s\u1ED1: VIP ${vipLevel} | ${totalHeroes} T\u01B0\u1EDBng | ${totalSkinsCount} Skin | ${remainQH} QH d\u01B0 | ${scrollsCount} Gi\u1EA5y TS`,
+      `\u2022 Trang ph\u1EE5c g\xE1nh gi\xE1 (${selectedSkins.length}):`,
+      skinText,
+      `\u2022 T\xECnh tr\u1EA1ng th\xF4ng tin:`,
+      ...infoLines,
+      `------------------------------------`,
+      `=> GI\xC1 \u0110\u1ECANH GI\xC1 D\u1EF0 KI\u1EBEN: ${valuation.rawTotal > 0 ? `${formatVnd(valuation.minRange)} - ${formatVnd(valuation.maxRange)}` : "0 \u0111"}`,
+      hasInfoIssue ? "(*) T\xE0i kho\u1EA3n c\xF3 d\xEDnh th\xF4ng tin: Ib Zalo \u0110\u1EE9c h\u1ED7 tr\u1EE3 ch\u1ED1t gi\xE1 chi ti\u1EBFt!" : "",
+      `Zalo thu mua: ${SHOP_INFO.zaloOwner} - ${SHOP_INFO.zaloPhone}`
+    ].filter(Boolean).join("\n");
+  };
+  const handleCopyAndOpenZalo = async () => {
+    const text = buildSummaryText();
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("\u0110\xE3 copy b\u1EA3ng k\xEA! \u0110ang m\u1EDF Zalo Tr\u1EA7n \u0110\u1EE9c...");
+    } catch {
+      showToast("\u0110ang m\u1EDF Zalo Tr\u1EA7n \u0110\u1EE9c (0398386678)...");
+    }
+    openExternal(SHOP_INFO.zaloLink);
+  };
+  const handleExportPNG = async () => {
+    try {
+      await Promise.all([document.fonts.load('800 38px "Plus Jakarta Sans"'), document.fonts.load('400 20px "Plus Jakarta Sans"'), document.fonts.load('800 20px "Lexend"')]);
+    } catch (e) {
+    }
+    const canvas = document.createElement("canvas");
+    const width = 1080;
+    const skinRows = Math.max(1, selectedSkins.length);
+    const height = 560 + skinRows * 42;
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#FFFDF7";
+    ctx.fillRect(0, 0, width, height);
+    const grad = ctx.createLinearGradient(0, 0, width, 150);
+    grad.addColorStop(0, "#0F172A");
+    grad.addColorStop(1, "#1E293B");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, 150);
+    ctx.fillStyle = "#F59E0B";
+    ctx.font = '800 42px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(SHOP_INFO.name, 48, 72);
+    ctx.fillStyle = "#E2E8F0";
+    ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(SHOP_INFO.subtitle, 48, 112);
+    ctx.fillStyle = "#FDE68A";
+    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = "right";
+    ctx.fillText(`Zalo: ${SHOP_INFO.zaloPhone} (${SHOP_INFO.zaloOwner})`, width - 48, 86);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0F172A";
+    ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(
+      `VIP ${vipLevel}  \u2022  ${totalHeroes} T\u01B0\u1EDBng  \u2022  ${totalSkinsCount} Skin  \u2022  ${remainQH} QH d\u01B0  \u2022  ${scrollsCount} Gi\u1EA5y TS`,
+      48,
+      208
+    );
+    ctx.strokeStyle = "#FDE68A";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(48, 232);
+    ctx.lineTo(width - 48, 232);
+    ctx.stroke();
+    ctx.fillStyle = "#92400E";
+    ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`TRANG PH\u1EE4C GI\xC1 TR\u1ECA (${selectedSkins.length} SKIN):`, 48, 274);
+    let y = 318;
+    if (selectedSkins.length === 0) {
+      ctx.fillStyle = "#64748B";
+      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("Ch\u01B0a ch\u1ECDn trang ph\u1EE5c n\xE0o.", 48, y);
+      y += 42;
+    } else {
+      selectedSkins.forEach((s, i) => {
+        ctx.fillStyle = "#1E293B";
+        ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${i + 1}. [${s.hero}] ${s.name} (${s.tier})`, 48, y);
+        ctx.fillStyle = "#B45309";
+        ctx.font = '800 21px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = "right";
+        ctx.fillText(formatVnd(s.buyPrice), width - 48, y);
+        ctx.textAlign = "left";
+        y += 42;
+      });
+    }
+    y += 16;
+    ctx.fillStyle = "#475569";
+    ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+    const infoSummary = `Th\xF4ng tin: S\u0110T (${phoneStatus === "clean" ? "Ch\xEDnh ch\u1EE7" : "C\u1EA7n h\u1ED7 tr\u1EE3"}) \u2022 Mail (${mailStatus === "clean" ? "Ch\xEDnh ch\u1EE7" : "C\u1EA7n h\u1ED7 tr\u1EE3"}) \u2022 FB (${fbStatus === "clean" ? "Ch\xEDnh ch\u1EE7" : "C\u1EA7n h\u1ED7 tr\u1EE3"})`;
+    ctx.fillText(infoSummary, 48, y);
+    y += 46;
+    ctx.fillStyle = "#FEF3C7";
+    ctx.fillRect(48, y, width - 96, 118);
+    ctx.strokeStyle = "#F59E0B";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(48, y, width - 96, 118);
+    ctx.fillStyle = "#92400E";
+    ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText("KHO\u1EA2NG GI\xC1 \u0110\u1ECANH GI\xC1 D\u1EF0 KI\u1EBEN:", 76, y + 42);
+    ctx.fillStyle = "#B45309";
+    ctx.font = '900 38px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(
+      valuation.rawTotal > 0 ? `${formatVnd(valuation.minRange)}  \u2013  ${formatVnd(valuation.maxRange)}` : "0 \u0111",
+      76,
+      y + 92
+    );
+    const fname = `phieu-dinh-gia-shopduc37-${Date.now()}.png`;
+    const dataUrl = canvas.toDataURL("image/png");
+    const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+    const res = blob ? await saveFileSafe(fname, blob) : "unsupported";
+    if (res === "saved") {
+      showToast("\u0110\xE3 t\u1EA3i Phi\u1EBFu \u0110\u1ECBnh Gi\xE1 PNG!");
+    } else if (res === "unsupported") {
+      setPngPreview(dataUrl);
+    }
+  };
+  const handleAdminLogin = (e) => {
+    e.preventDefault();
+    if (loginEmail.trim().toLowerCase() === SHOP_INFO.adminEmail.toLowerCase() && loginPass.trim() === SHOP_INFO.adminPass) {
+      setIsAdminAuth(true);
+      setLoginErr("");
+      setLoginPass("");
+      showToast("\u0110\u0103ng nh\u1EADp Ch\u1EE7 Web th\xE0nh c\xF4ng!");
+    } else {
+      setLoginErr("Sai t\xE0i kho\u1EA3n ho\u1EB7c m\u1EADt kh\u1EA9u Ch\u1EE7 Web!");
+    }
+  };
+  const handleAdminLogout = () => {
+    setIsAdminAuth(false);
+    setEditingSkinId(null);
+    setShowBackupBox(false);
+    showToast("\u0110\xE3 kh\xF3a quy\u1EC1n Ch\u1EE7 Web.");
+  };
+  const handleManualSaveCatalog = async () => {
+    const ok = await persistCatalogNow(skinCatalog);
+    if (ok) {
+      showToast(`\u2601\uFE0F \u0110\xE3 l\u01B0u & \u0111\u1ED3ng b\u1ED9 kho ${skinCatalog.length} skin l\xEAn \u0111\xE1m m\xE2y!`);
+    }
+  };
+  const handleCopyForGeminiHardSave = async () => {
+    const compactText = `L\u01B0u c\u1EE9ng gi\xFAp t\xF4i danh s\xE1ch ${skinCatalog.length} skin n\xE0y v\xE0o code m\u1EB7c \u0111\u1ECBnh:
+` + JSON.stringify(skinCatalog);
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = compactText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("\u0110\xE3 copy to\xE0n b\u1ED9 kho skin! B\u1EA1n d\xE1n th\u1EB3ng v\xE0o khung chat n\xE0y \u0111\u1EC3 t\xF4i l\u01B0u c\u1EE9ng v\u0129nh vi\u1EC5n.");
+    } catch {
+      try {
+        await navigator.clipboard.writeText(compactText);
+        showToast("\u0110\xE3 copy to\xE0n b\u1ED9 kho skin! B\u1EA1n d\xE1n th\u1EB3ng v\xE0o khung chat n\xE0y \u0111\u1EC3 t\xF4i l\u01B0u c\u1EE9ng v\u0129nh vi\u1EC5n.");
+      } catch {
+        setShowBackupBox(true);
+        showToast("H\xE3y b\u1EA5m Copy m\xE3 kho hi\u1EC7n t\u1EA1i \u1EDF h\u1ED9p b\xEAn d\u01B0\u1EDBi!");
+      }
+    }
+  };
+  const handleExportJsonBackup = () => {
+    const text = JSON.stringify(skinCatalog, null, 2);
+    saveFileSafe(`shopduc37-kho-skin-${skinCatalog.length}.json`, text).then((res) => {
+      var _a;
+      if (res === "saved") showToast(`\u0110\xE3 t\u1EA3i file sao l\u01B0u (${skinCatalog.length} skin)!`);
+      else {
+        (_a = navigator.clipboard) == null ? void 0 : _a.writeText(text).catch(() => {
+        });
+        showToast("M\xE1y kh\xF4ng t\u1EA3i \u0111\u01B0\u1EE3c file \u2014 \u0111\xE3 copy n\u1ED9i dung kho, h\xE3y d\xE1n g\u1EEDi cho m\xECnh.");
+      }
+    });
+  };
+  const handleImportJsonBackup = (e) => {
+    var _a;
+    const file = (_a = e.target.files) == null ? void 0 : _a[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          showToast("File sao l\u01B0u kh\xF4ng h\u1EE3p l\u1EC7!");
+          return;
+        }
+        setSkinCatalog(parsed);
+        const ok = await persistCatalogNow(parsed);
+        if (ok) {
+          showToast(`\u2601\uFE0F \u0110\xE3 n\u1EA1p & \u0111\u1ED3ng b\u1ED9 ${parsed.length} skin l\xEAn m\u1ECDi m\xE1y!`);
+        }
+      } catch {
+        showToast("L\u1ED7i \u0111\u1ECDc file JSON sao l\u01B0u!");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
+  const handleCopyBackupCode = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(skinCatalog));
+      showToast("\u0110\xE3 copy m\xE3 sao l\u01B0u! B\u1EA1n d\xE1n v\xE0o Cloud Zalo \u0111\u1EC3 c\u1EA5t nh\xE9.");
+    } catch {
+      showToast("Tr\xECnh duy\u1EC7t kh\xF4ng h\u1ED7 tr\u1EE3 copy t\u1EF1 \u0111\u1ED9ng.");
+    }
+  };
+  const handleRestoreFromCode = async () => {
+    try {
+      const parsed = JSON.parse(backupCodeInput.trim());
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        showToast("M\xE3 sao l\u01B0u kh\xF4ng \u0111\xFAng \u0111\u1ECBnh d\u1EA1ng!");
+        return;
+      }
+      setSkinCatalog(parsed);
+      const ok = await persistCatalogNow(parsed);
+      setBackupCodeInput("");
+      setShowBackupBox(false);
+      if (ok) {
+        showToast(`\u2601\uFE0F \u0110\xE3 n\u1EA1p & \u0111\u1ED3ng b\u1ED9 ${parsed.length} skin l\xEAn m\u1ECDi m\xE1y!`);
+      }
+    } catch {
+      showToast("M\xE3 d\xE1n kh\xF4ng h\u1EE3p l\u1EC7, vui l\xF2ng ki\u1EC3m tra l\u1EA1i.");
+    }
+  };
+  const handleAddNewSkin = async (e) => {
+    e.preventDefault();
+    const hero = newSkinHero.trim();
+    const name = newSkinName.trim();
+    const price = Math.max(0, Number(newSkinPrice) || 0);
+    const note = newSkinNote.trim();
+    if (!hero || !name) {
+      showToast("Vui l\xF2ng nh\u1EADp \u0111\u1EA7y \u0111\u1EE7 T\xEAn t\u01B0\u1EDBng v\xE0 T\xEAn skin!");
+      return;
+    }
+    const newItem = {
+      id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      hero,
+      name,
+      tier: newSkinTier,
+      buyPrice: price,
+      note
+    };
+    const nextCatalog = [newItem, ...skinCatalog];
+    setSkinCatalog(nextCatalog);
+    setNewSkinHero("");
+    setNewSkinName("");
+    setNewSkinNote("");
+    const ok = await persistCatalogNow(nextCatalog);
+    if (ok) {
+      showToast(`\u2601\uFE0F \u0110\xE3 th\xEAm & \u0111\u1ED3ng b\u1ED9 [${hero}] ${name} l\xEAn m\u1ECDi m\xE1y!`);
+    }
+  };
+  const handleStartEditSkin = (skin2) => {
+    var _a;
+    setEditingSkinId(skin2.id);
+    setEditingHeroVal(skin2.hero || "");
+    setEditingNameVal(skin2.name || "");
+    setEditingTierVal(skin2.tier || "SSS+");
+    setEditingPriceVal(String((_a = skin2.buyPrice) != null ? _a : 0));
+    setEditingNoteVal(skin2.note !== void 0 ? skin2.note : getSkinReview(skin2));
+  };
+  const handleSaveEditSkin = async (id) => {
+    const hero = editingHeroVal.trim();
+    const name = editingNameVal.trim();
+    if (!hero || !name) {
+      showToast("T\xEAn t\u01B0\u1EDBng v\xE0 T\xEAn skin kh\xF4ng \u0111\u01B0\u1EE3c \u0111\u1EC3 tr\u1ED1ng!");
+      return;
+    }
+    const parsedPrice = Math.max(0, Number(editingPriceVal) || 0);
+    const nextCatalog = skinCatalog.map(
+      (s) => s.id === id ? {
+        ...s,
+        hero,
+        name,
+        tier: editingTierVal,
+        buyPrice: parsedPrice,
+        note: editingNoteVal.trim()
+      } : s
+    );
+    setSkinCatalog(nextCatalog);
+    setEditingSkinId(null);
+    const ok = await persistCatalogNow(nextCatalog);
+    if (ok) {
+      showToast(`\u2601\uFE0F \u0110\xE3 c\u1EADp nh\u1EADt [${hero}] ${name} & \u0111\u1ED3ng b\u1ED9 m\u1ECDi m\xE1y!`);
+    }
+  };
+  const handleDeleteSkin = async (id) => {
+    const nextCatalog = skinCatalog.filter((s) => s.id !== id);
+    setSkinCatalog(nextCatalog);
+    const ok = await persistCatalogNow(nextCatalog);
+    if (ok) {
+      showToast("\u2601\uFE0F \u0110\xE3 x\xF3a skin & \u0111\u1ED3ng b\u1ED9 m\u1ECDi m\xE1y!");
+    }
+  };
+  return /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      className: `min-h-screen bg-[#F8F9FB] text-slate-900 pb-28 sm:pb-20 ${!isAdminAuth ? "select-none" : ""}`,
+      style: { fontFamily: '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }
+    },
+    /* @__PURE__ */ React.createElement("style", null, `
+        .font-heading { font-family: 'Lexend', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing: -0.005em; }
+        .font-heading.leading-tight { line-height: 1.3; }
+        input, textarea, select { user-select: text !important; -webkit-user-select: text !important; }
+        @media (max-width: 639px) {
+          input, textarea, select { font-size: 16px !important; }
+          button, a { min-height: 40px; }
+        }
+        button, a, select { touch-action: manipulation; -webkit-tap-highlight-color: rgba(245,158,11,.25); }
+      `),
+    showGuide && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3",
+        onClick: () => setShowGuide(false)
+      },
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          className: "w-full max-w-lg bg-white rounded-3xl border-2 border-amber-300 shadow-2xl overflow-hidden flex flex-col max-h-[88vh] max-h-[88dvh]",
+          onClick: (e) => e.stopPropagation()
+        },
+        /* @__PURE__ */ React.createElement("div", { className: "px-4 py-3 bg-gradient-to-r from-amber-400 to-yellow-500 flex items-center justify-between" }, /* @__PURE__ */ React.createElement("div", { className: "font-heading font-extrabold text-sm sm:text-base text-slate-950" }, "\u{1F4D6} H\u01B0\u1EDBng d\u1EABn"), /* @__PURE__ */ React.createElement(
+          "button",
+          {
+            type: "button",
+            onClick: () => setShowGuide(false),
+            className: "w-9 h-9 rounded-full bg-white/70 text-slate-900 font-extrabold",
+            "aria-label": "\u0110\xF3ng"
+          },
+          "\u2715"
+        )),
+        /* @__PURE__ */ React.createElement("div", { className: "p-4 sm:p-5 overflow-y-auto space-y-3" }, /* @__PURE__ */ React.createElement(PricingNotice, null)),
+        /* @__PURE__ */ React.createElement("div", { className: "p-3 border-t border-amber-100" }, /* @__PURE__ */ React.createElement(
+          "button",
+          {
+            type: "button",
+            onClick: () => setShowGuide(false),
+            className: "w-full py-3 rounded-xl bg-slate-900 text-amber-300 font-heading font-extrabold text-sm"
+          },
+          "\u0110\xE3 hi\u1EC3u, quay l\u1EA1i \u0111\u1ECBnh gi\xE1"
+        ))
+      )
+    ),
+    /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-amber-200 px-3 pt-2 flex gap-2",
+        style: { paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 8px)" }
+      },
+      /* @__PURE__ */ React.createElement(
+        "a",
+        {
+          href: SHOP_INFO.shopCatalogLink,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          onClick: (e) => {
+            e.preventDefault();
+            openExternal(SHOP_INFO.shopCatalogLink);
+          },
+          className: "flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-heading font-extrabold text-sm text-center shadow-xs flex items-center justify-center gap-1.5"
+        },
+        /* @__PURE__ */ React.createElement("span", null, "\u{1F525}"),
+        /* @__PURE__ */ React.createElement("span", null, "Kho Acc")
+      ),
+      /* @__PURE__ */ React.createElement(
+        "a",
+        {
+          href: SHOP_INFO.zaloLink,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          onClick: (e) => {
+            e.preventDefault();
+            openExternal(SHOP_INFO.zaloLink);
+          },
+          className: "flex-1 py-3 rounded-xl bg-blue-600 text-white font-heading font-extrabold text-sm text-center shadow-xs flex items-center justify-center gap-1.5"
+        },
+        /* @__PURE__ */ React.createElement("span", null, "\u{1F4AC}"),
+        /* @__PURE__ */ React.createElement("span", null, "Zalo ", SHOP_INFO.zaloOwner)
+      )
+    ),
+    pngPreview && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "fixed inset-0 z-[60] bg-slate-950/80 flex flex-col items-center justify-center p-3",
+        onClick: () => setPngPreview("")
+      },
+      /* @__PURE__ */ React.createElement("div", { className: "w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-2xl bg-white p-2", onClick: (e) => e.stopPropagation() }, /* @__PURE__ */ React.createElement("img", { src: pngPreview, alt: "Phi\u1EBFu \u0111\u1ECBnh gi\xE1 Shop \u0110\u1EE9c 37", className: "w-full h-auto rounded-xl" })),
+      /* @__PURE__ */ React.createElement("p", { className: "mt-3 text-center text-amber-200 text-sm font-bold px-4" }, "Nh\u1EA5n gi\u1EEF v\xE0o \u1EA3nh \u2192 ch\u1ECDn \u201CL\u01B0u \u1EA3nh\u201D / \u201CT\u1EA3i \u1EA3nh xu\u1ED1ng\u201D"),
+      /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setPngPreview(""),
+          className: "mt-2 px-6 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm"
+        },
+        "\u0110\xF3ng"
+      )
+    ),
+    toastMsg && /* @__PURE__ */ React.createElement("div", { className: "fixed bottom-24 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold shadow-xl border border-amber-400/40 flex items-center gap-2" }, /* @__PURE__ */ React.createElement("span", null, "\u2728"), /* @__PURE__ */ React.createElement("span", null, toastMsg)),
+    /* @__PURE__ */ React.createElement("header", { className: "sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-200/70 shadow-xs" }, /* @__PURE__ */ React.createElement("div", { className: "max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2.5" }, /* @__PURE__ */ React.createElement("div", { className: "w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 text-slate-950 font-heading font-extrabold text-lg flex items-center justify-center shadow-sm" }, "37"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "font-heading font-extrabold text-sm sm:text-base text-slate-900 leading-tight tracking-tight" }, SHOP_INFO.name), /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-semibold text-amber-700" }, SHOP_INFO.subtitle))), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement(
+      "a",
+      {
+        href: SHOP_INFO.shopCatalogLink,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        onClick: (e) => {
+          e.preventDefault();
+          openExternal(SHOP_INFO.shopCatalogLink);
+        },
+        className: "px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950 text-xs font-extrabold shadow-xs transition flex items-center gap-1"
+      },
+      /* @__PURE__ */ React.createElement("span", null, "\u{1F6D2}"),
+      /* @__PURE__ */ React.createElement("span", null, "Shop Acc")
+    ), /* @__PURE__ */ React.createElement(
+      "a",
+      {
+        href: SHOP_INFO.zaloLink,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        onClick: (e) => {
+          e.preventDefault();
+          openExternal(SHOP_INFO.zaloLink);
+        },
+        className: "px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1"
+      },
+      /* @__PURE__ */ React.createElement("span", null, "\u{1F4AC}"),
+      /* @__PURE__ */ React.createElement("span", null, "C\u1EA7n \u0111\u1ECBnh gi\xE1 chi ti\u1EBFt ib Zalo m\xECnh")
+    ), /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setShowAdminModal(true),
+        className: `px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1 ${isAdminAuth ? "bg-emerald-50 text-emerald-700 border-emerald-300" : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"}`
+      },
+      /* @__PURE__ */ React.createElement("span", null, "\u2699\uFE0F"),
+      /* @__PURE__ */ React.createElement("span", null, isAdminAuth ? "Ch\u1EE7 Web (\u0110\xE3 m\u1EDF)" : "Ch\u1EE7 Web")
+    )))),
+    /* @__PURE__ */ React.createElement("section", { className: "max-w-5xl mx-auto px-3 sm:px-5 pt-6 pb-4 text-center" }, /* @__PURE__ */ React.createElement("div", { className: "inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-3" }, /* @__PURE__ */ React.createElement("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }), /* @__PURE__ */ React.createElement("span", null, cloudStatus, " \u2022 Kho ", skinCatalog.length, " trang ph\u1EE5c chu\u1EA9n")), /* @__PURE__ */ React.createElement("h1", { className: "font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight" }, "\u0110\u1ECANH GI\xC1 ACC LI\xCAN QU\xC2N ", /* @__PURE__ */ React.createElement("span", { className: "text-amber-600" }, "T\u1EF0 \u0110\u1ED8NG")), /* @__PURE__ */ React.createElement("p", { className: "text-xs sm:text-sm text-slate-600 mt-1.5 max-w-xl mx-auto font-medium" }, "T\xEDch ch\u1ECDn nhanh skin g\xE1nh gi\xE1 trong kho \u2014 b\xE1o gi\xE1 thu mua minh b\u1EA1ch, h\u1ED7 tr\u1EE3 giao d\u1ECBch tr\u1EF1c ti\u1EBFp qua Zalo ", SHOP_INFO.zaloOwner, "."), /* @__PURE__ */ React.createElement("div", { className: "mt-4 flex items-center justify-center gap-2.5 flex-wrap" }, /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => setShowGuide(true),
+        className: "px-5 py-2 rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-heading font-extrabold text-xs sm:text-sm shadow-sm border border-amber-300 transition"
+      },
+      "\u{1F4D6} H\u01B0\u1EDBng d\u1EABn"
+    ), /* @__PURE__ */ React.createElement(
+      "a",
+      {
+        href: SHOP_INFO.shopCatalogLink,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        onClick: (e) => {
+          e.preventDefault();
+          openExternal(SHOP_INFO.shopCatalogLink);
+        },
+        className: "px-4 py-2 rounded-full bg-white hover:bg-amber-50 text-amber-800 font-bold text-xs sm:text-sm border border-amber-200 shadow-2xs transition"
+      },
+      "\u{1F525} Xem kho Acc \u0111ang b\xE1n"
+    ))),
+    /* @__PURE__ */ React.createElement("main", { className: "max-w-5xl mx-auto px-3 sm:px-5 space-y-5" }, /* @__PURE__ */ React.createElement("section", { className: "bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between flex-wrap gap-2" }, /* @__PURE__ */ React.createElement("h2", { className: "font-heading font-extrabold text-sm sm:text-base text-slate-900 flex items-center gap-2" }, /* @__PURE__ */ React.createElement("span", { className: "w-2.5 h-2.5 rounded-full bg-amber-500" }), /* @__PURE__ */ React.createElement("span", null, "1. CH\u1ECCN TRANG PH\u1EE4C G\xC1NH GI\xC1")), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleLoadDemoAcc,
+        className: "px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition"
+      },
+      "\u26A1 D\xF9ng d\u1EEF li\u1EC7u m\u1EABu"
+    ), /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleClearAll,
+        className: "px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition"
+      },
+      "\u{1F5D1}\uFE0F L\xE0m m\u1EDBi"
+    ))), /* @__PURE__ */ React.createElement("div", { className: "space-y-3" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between flex-wrap gap-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5 flex-wrap" }, TIER_LIST.map((tier) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: tier,
+        type: "button",
+        onClick: () => setMainTierFilter(tier),
+        className: `px-3 py-1 rounded-xl text-xs font-bold transition ${mainTierFilter === tier ? "bg-amber-500 text-white shadow-xs" : "bg-slate-100 hover:bg-slate-200 text-slate-600"}`
+      },
+      tier
+    ))), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "text",
+        value: mainSearch,
+        onChange: (e) => setMainSearch(e.target.value),
+        placeholder: "T\xECm nhanh theo t\xEAn t\u01B0\u1EDBng ho\u1EB7c t\xEAn skin...",
+        className: "w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-amber-400"
+      }
+    )), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-1" }, filteredMainSkins.map((skin2) => {
+      const active = selectedSkinIds.includes(skin2.id);
+      const reviewText = getSkinReview(skin2);
+      return /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          key: skin2.id,
+          type: "button",
+          onClick: () => toggleSkin(skin2.id),
+          className: `text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${active ? "bg-amber-50 border-amber-400 ring-1 ring-amber-400" : "bg-white hover:bg-slate-50 border-slate-200"}`
+        },
+        /* @__PURE__ */ React.createElement("div", { className: "min-w-0 flex-1" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5" }, /* @__PURE__ */ React.createElement(
+          "span",
+          {
+            className: `px-1.5 py-0.5 rounded text-[11px] font-extrabold border shrink-0 ${TIER_BADGE_STYLE[skin2.tier] || "bg-slate-100 text-slate-700"}`
+          },
+          skin2.tier
+        ), /* @__PURE__ */ React.createElement("span", { className: "font-bold text-xs text-slate-900 truncate" }, skin2.hero)), /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-semibold text-slate-700 truncate mt-0.5" }, skin2.name), reviewText && /* @__PURE__ */ React.createElement("div", { className: "text-[11px] text-amber-800/90 bg-amber-50/80 border border-amber-200/70 rounded-md px-1.5 py-0.5 mt-1 line-clamp-1" }, "\u{1F4AC} ", reviewText)),
+        /* @__PURE__ */ React.createElement("div", { className: "text-right shrink-0" }, /* @__PURE__ */ React.createElement("div", { className: "font-extrabold text-xs text-amber-700" }, formatVnd(skin2.buyPrice)), /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-bold text-slate-400 mt-0.5" }, active ? "\u2713 \u0110\xE3 ch\u1ECDn" : "+ Ch\u1ECDn"))
+      );
+    })))), /* @__PURE__ */ React.createElement("section", { className: "bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4" }, /* @__PURE__ */ React.createElement("h2", { className: "font-heading font-extrabold text-sm sm:text-base text-slate-900 flex items-center gap-2" }, /* @__PURE__ */ React.createElement("span", { className: "w-2.5 h-2.5 rounded-full bg-amber-500" }), /* @__PURE__ */ React.createElement("span", null, "2. TH\xD4NG S\u1ED0 T\xC0I KHO\u1EA2N")), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-5 gap-3" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "block text-[11px] font-bold text-slate-600 mb-1" }, "C\u1EA5p VIP"), /* @__PURE__ */ React.createElement(
+      "select",
+      {
+        value: vipLevel,
+        onChange: (e) => setVipLevel(Number(e.target.value)),
+        className: "w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white focus:outline-none focus:border-amber-400"
+      },
+      Array.from({ length: 11 }, (_, i) => /* @__PURE__ */ React.createElement("option", { key: i, value: i }, "VIP ", i))
+    )), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "block text-[11px] font-bold text-slate-600 mb-1" }, "T\u1ED5ng s\u1ED1 t\u01B0\u1EDBng"), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "number",
+        min: "0",
+        value: totalHeroes,
+        onChange: (e) => setTotalHeroes(Math.max(0, Number(e.target.value) || 0)),
+        className: "w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-amber-400"
+      }
+    )), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "block text-[11px] font-bold text-slate-600 mb-1" }, "T\u1ED5ng trang ph\u1EE5c"), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "number",
+        min: "0",
+        value: totalSkinsCount,
+        onChange: (e) => setTotalSkinsCount(Math.max(0, Number(e.target.value) || 0)),
+        className: "w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-amber-400"
+      }
+    )), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "block text-[11px] font-bold text-slate-600 mb-1" }, "Qu\xE2n Huy D\u01B0"), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "number",
+        min: "0",
+        value: remainQH,
+        onChange: (e) => setRemainQH(Math.max(0, Number(e.target.value) || 0)),
+        className: "w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-amber-400"
+      }
+    )), /* @__PURE__ */ React.createElement("div", { className: "col-span-2 sm:col-span-1" }, /* @__PURE__ */ React.createElement("label", { className: "block text-[11px] font-bold text-slate-600 mb-1" }, "Gi\u1EA5y Tuy\u1EC7t S\u1EAFc"), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "number",
+        min: "0",
+        value: scrollsCount,
+        onChange: (e) => setScrollsCount(Math.max(0, Number(e.target.value) || 0)),
+        className: "w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:outline-none focus:border-amber-400"
+      }
+    )))), /* @__PURE__ */ React.createElement("section", { className: "bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between flex-wrap gap-2" }, /* @__PURE__ */ React.createElement("h2", { className: "font-heading font-extrabold text-sm sm:text-base text-slate-900 flex items-center gap-2" }, /* @__PURE__ */ React.createElement("span", { className: "w-2.5 h-2.5 rounded-full bg-amber-500" }), /* @__PURE__ */ React.createElement("span", null, "3. T\xCCNH TR\u1EA0NG TH\xD4NG TIN T\xC0I KHO\u1EA2N")), /* @__PURE__ */ React.createElement(
+      "a",
+      {
+        href: SHOP_INFO.zaloLink,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        onClick: (e) => {
+          e.preventDefault();
+          openExternal(SHOP_INFO.zaloLink);
+        },
+        className: "px-3 py-1 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition"
+      },
+      "\u{1F4AC} Ch\u01B0a r\xF5 th\xF4ng tin? Ib Zalo \u0110\u1EE9c t\u01B0 v\u1EA5n"
+    )), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-3" }, /* @__PURE__ */ React.createElement("div", { className: "p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React.createElement("span", { className: "font-heading font-extrabold text-xs text-slate-800" }, "1. S\u1ED0 \u0110I\u1EC6N THO\u1EA0I"), /* @__PURE__ */ React.createElement("span", { className: "text-[11px] font-semibold text-slate-400" }, "\u0110\u1ED5i ch\xEDnh ch\u1EE7")), /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-2 text-xs font-semibold text-emerald-700 cursor-pointer" }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "radio",
+        name: "phoneStatus",
+        checked: phoneStatus === "clean",
+        onChange: () => setPhoneStatus("clean"),
+        className: "accent-amber-500"
+      }
+    ), /* @__PURE__ */ React.createElement("span", null, "S\u1ED1 ch\xEDnh ch\u1EE7 / Tr\u1EAFng s\u1ED1")), /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-2 text-xs font-semibold text-rose-600 cursor-pointer" }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "radio",
+        name: "phoneStatus",
+        checked: phoneStatus === "lost",
+        onChange: () => setPhoneStatus("lost"),
+        className: "accent-amber-500"
+      }
+    ), /* @__PURE__ */ React.createElement("span", null, "M\u1EA5t s\u1ED1 \u0111i\u1EC7n tho\u1EA1i (Ib m\xECnh h\u1ED7 tr\u1EE3)"))), /* @__PURE__ */ React.createElement("div", { className: "p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React.createElement("span", { className: "font-heading font-extrabold text-xs text-slate-800" }, "2. EMAIL / GMAIL"), /* @__PURE__ */ React.createElement("span", { className: "text-[11px] font-semibold text-slate-400" }, "\u0110\u1ED5i h\u1ED9p th\u01B0")), /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-2 text-xs font-semibold text-emerald-700 cursor-pointer" }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "radio",
+        name: "mailStatus",
+        checked: mailStatus === "clean",
+        onChange: () => setMailStatus("clean"),
+        className: "accent-amber-500"
+      }
+    ), /* @__PURE__ */ React.createElement("span", null, "Mail ch\xEDnh ch\u1EE7 / Tr\u1EAFng mail")), /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-2 text-xs font-semibold text-rose-600 cursor-pointer" }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "radio",
+        name: "mailStatus",
+        checked: mailStatus === "lost",
+        onChange: () => setMailStatus("lost"),
+        className: "accent-amber-500"
+      }
+    ), /* @__PURE__ */ React.createElement("span", null, "M\u1EA5t Mail / Mail \u1EA3o (Ib m\xECnh h\u1ED7 tr\u1EE3)"))), /* @__PURE__ */ React.createElement("div", { className: "p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React.createElement("span", { className: "font-heading font-extrabold text-xs text-slate-800" }, "3. FACEBOOK (PH\u1EDE B\xD2)"), /* @__PURE__ */ React.createElement("span", { className: "text-[11px] font-semibold text-slate-400" }, "Li\xEAn k\u1EBFt m\u1EA1ng XH")), /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-2 text-xs font-semibold text-emerald-700 cursor-pointer" }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "radio",
+        name: "fbStatus",
+        checked: fbStatus === "clean",
+        onChange: () => setFbStatus("clean"),
+        className: "accent-amber-500"
+      }
+    ), /* @__PURE__ */ React.createElement("span", null, "FB ch\xEDnh ch\u1EE7 / Tr\u1EAFng FB")), /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-2 text-xs font-semibold text-rose-600 cursor-pointer" }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "radio",
+        name: "fbStatus",
+        checked: fbStatus === "ava_fixed",
+        onChange: () => setFbStatus("ava_fixed"),
+        className: "accent-amber-500"
+      }
+    ), /* @__PURE__ */ React.createElement("span", null, "C\u1ED1 \u0111\u1ECBnh Ava / Ph\u1EDF b\xF2 s\u1EA1ch (Ib m\xECnh h\u1ED7 tr\u1EE3)")), /* @__PURE__ */ React.createElement("label", { className: "flex items-center gap-2 text-xs font-semibold text-rose-600 cursor-pointer" }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "radio",
+        name: "fbStatus",
+        checked: fbStatus === "fb_live",
+        onChange: () => setFbStatus("fb_live"),
+        className: "accent-amber-500"
+      }
+    ), /* @__PURE__ */ React.createElement("span", null, "D\xEDnh FB s\u1ED1ng (Ib m\xECnh h\u1ED7 tr\u1EE3)")))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "block text-xs font-bold text-slate-700 mb-1.5" }, "Ghi ch\xFA t\xECnh tr\u1EA1ng th\xF4ng tin:"), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "text",
+        value: infoNote,
+        onChange: (e) => setInfoNote(e.target.value),
+        placeholder: "M\u1EA5t g\xEC note v\xE0o \u0111\xE2y, ho\u1EB7c ib zalo m\xECnh t\u01B0 v\u1EA5n v\u1EC1 th\xF4ng tin...",
+        className: "w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:border-amber-400"
+      }
+    ))), /* @__PURE__ */ React.createElement("section", { className: "bg-gradient-to-br from-amber-50 via-white to-yellow-50/70 rounded-2xl border-2 border-amber-300 shadow-sm p-5 sm:p-6 space-y-4" }, /* @__PURE__ */ React.createElement("div", { className: "text-center space-y-1" }, /* @__PURE__ */ React.createElement("div", { className: "text-xs font-extrabold uppercase tracking-wider text-amber-800" }, "KHO\u1EA2NG GI\xC1 \u0110\u1ECANH GI\xC1 D\u1EF0 KI\u1EBEN (", selectedSkins.length, " SKIN \u0110\xC3 CH\u1ECCN)"), /* @__PURE__ */ React.createElement("div", { className: "font-heading font-extrabold text-3xl sm:text-4xl text-amber-700" }, valuation.rawTotal > 0 ? `${formatVnd(valuation.minRange)} \u2013 ${formatVnd(valuation.maxRange)}` : "0 \u0111"), valuation.rawTotal === 0 && /* @__PURE__ */ React.createElement("div", { className: "text-xs font-medium text-slate-500" }, "Ch\u01B0a ch\u1ECDn trang ph\u1EE5c ho\u1EB7c th\xF4ng s\u1ED1 n\xE0o. H\xE3y t\u1EA3i \u1EA3nh ho\u1EB7c t\xEDch ch\u1ECDn skin \u1EDF tr\xEAn!"), hasInfoIssue && /* @__PURE__ */ React.createElement("div", { className: "inline-block mt-1 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold" }, "T\xE0i kho\u1EA3n d\xEDnh th\xF4ng tin: Ib m\xECnh h\u1ED7 tr\u1EE3 t\u01B0 v\u1EA5n \u0111\u1ECBnh gi\xE1 chi ti\u1EBFt qua Zalo nh\xE9!")), /* @__PURE__ */ React.createElement(PricingNotice, { compact: true }), selectedSkins.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "bg-white/90 rounded-2xl border border-amber-200/90 p-3.5 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-extrabold uppercase tracking-wide text-amber-900 flex items-center justify-between" }, /* @__PURE__ */ React.createElement("span", null, "\u{1F4CB} Chi ti\u1EBFt & \u0110\xE1nh gi\xE1 t\u1EEBng skin \u0111\xE3 ch\u1ECDn"), /* @__PURE__ */ React.createElement("span", null, selectedSkins.length, " m\xF3n")), /* @__PURE__ */ React.createElement("div", { className: "divide-y divide-amber-100 max-h-56 overflow-y-auto pr-1" }, selectedSkins.map((s) => /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        key: s.id,
+        className: "py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs"
+      },
+      /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5 flex-wrap min-w-0" }, /* @__PURE__ */ React.createElement(
+        "span",
+        {
+          className: `px-1.5 py-0.5 rounded text-[11px] font-extrabold border shrink-0 ${TIER_BADGE_STYLE[s.tier] || "bg-slate-100 text-slate-700"}`
+        },
+        s.tier
+      ), /* @__PURE__ */ React.createElement("span", { className: "font-bold text-slate-900" }, "[", s.hero, "] ", s.name), /* @__PURE__ */ React.createElement("span", { className: "text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-full" }, "\u{1F4AC} ", getSkinReview(s))),
+      /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between sm:justify-end gap-2 shrink-0" }, /* @__PURE__ */ React.createElement("span", { className: "font-extrabold text-amber-700" }, formatVnd(s.buyPrice)), /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => toggleSkin(s.id),
+          className: "text-[11px] text-slate-400 hover:text-rose-600 font-bold px-1",
+          title: "B\u1ECF ch\u1ECDn"
+        },
+        "\u2715"
+      ))
+    )))), isAdminAuth && valuation.rawTotal > 0 && /* @__PURE__ */ React.createElement("div", { className: "max-w-md mx-auto p-3.5 rounded-2xl bg-white border border-amber-300 space-y-1.5 text-xs" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React.createElement("span", { className: "font-extrabold text-amber-900" }, "[G\xD3C NH\xCCN N\u1ED8I B\u1ED8 \u0110\u1EE8C 37]"), /* @__PURE__ */ React.createElement("span", { className: "px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[11px] border border-emerald-200" }, "CH\u1EE6 WEB")), /* @__PURE__ */ React.createElement("div", { className: "flex justify-between" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-600" }, "Gi\xE1 thu v\xE0o chu\u1EA9n:"), /* @__PURE__ */ React.createElement("span", { className: "font-extrabold text-amber-700" }, formatVnd(valuation.rawTotal))), /* @__PURE__ */ React.createElement("div", { className: "flex justify-between" }, /* @__PURE__ */ React.createElement("span", { className: "text-slate-600" }, "Gi\xE1 treo b\xE1n d\u1EF1 ki\u1EBFn:"), /* @__PURE__ */ React.createElement("span", { className: "font-extrabold text-emerald-700" }, formatVnd(valuation.resalePrice))), /* @__PURE__ */ React.createElement("div", { className: "flex justify-between border-t border-slate-100 pt-1" }, /* @__PURE__ */ React.createElement("span", { className: "font-bold text-slate-800" }, "Bi\xEAn l\u1EE3i nhu\u1EADn d\u1EF1 ki\u1EBFn:"), /* @__PURE__ */ React.createElement("span", { className: "font-extrabold text-amber-800" }, formatVnd(valuation.profit)))), /* @__PURE__ */ React.createElement("div", { className: "flex flex-col sm:flex-row items-center justify-center gap-3 pt-2" }, /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleCopyAndOpenZalo,
+        className: "w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-heading font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
+      },
+      /* @__PURE__ */ React.createElement("span", null, "\u{1F4AC}"),
+      /* @__PURE__ */ React.createElement("span", null, "Copy B\u1EA3ng K\xEA & G\u1EEDi Zalo ", SHOP_INFO.zaloOwner, " (", SHOP_INFO.zaloPhone, ")")
+    ), /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: handleExportPNG,
+        className: "w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-heading font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2"
+      },
+      /* @__PURE__ */ React.createElement("span", null, "\u{1F5BC}\uFE0F"),
+      /* @__PURE__ */ React.createElement("span", null, "T\u1EA3i Phi\u1EBFu \u0110\u1ECBnh Gi\xE1 (PNG)")
+    )))),
+    showAdminModal && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3",
+        onClick: () => setShowAdminModal(false)
+      },
+      !isAdminAuth ? (
+        /* FORM ĐĂNG NHẬP CHỦ WEB BẮT BUỘC */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            className: "w-full max-w-sm bg-white rounded-3xl border-2 border-amber-300 shadow-2xl p-5 space-y-4",
+            onClick: (e) => e.stopPropagation()
+          },
+          /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between" }, /* @__PURE__ */ React.createElement("div", { className: "font-heading font-extrabold text-base text-amber-900" }, "\u{1F510} \u0110\u0102NG NH\u1EACP CH\u1EE6 WEB"), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: () => setShowAdminModal(false),
+              className: "w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold"
+            },
+            "\u2715"
+          )),
+          /* @__PURE__ */ React.createElement("p", { className: "text-xs text-slate-500" }, "Vui l\xF2ng nh\u1EADp \u0111\xFAng t\xE0i kho\u1EA3n v\xE0 m\u1EADt kh\u1EA9u qu\u1EA3n tr\u1ECB c\u1EE7a Shop \u0110\u1EE9c 37 \u0111\u1EC3 th\xEAm/s\u1EEDa/x\xF3a kho skin."),
+          /* @__PURE__ */ React.createElement("form", { onSubmit: handleAdminLogin, className: "space-y-3" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "block text-xs font-bold text-slate-700 mb-1" }, "Email Ch\u1EE7 Web"), /* @__PURE__ */ React.createElement(
+            "input",
+            {
+              type: "email",
+              value: loginEmail,
+              onChange: (e) => setLoginEmail(e.target.value),
+              placeholder: "Nh\u1EADp email qu\u1EA3n tr\u1ECB...",
+              required: true,
+              className: "w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-amber-400"
+            }
+          )), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { className: "block text-xs font-bold text-slate-700 mb-1" }, "M\u1EADt kh\u1EA9u"), /* @__PURE__ */ React.createElement(
+            "input",
+            {
+              type: "password",
+              value: loginPass,
+              onChange: (e) => setLoginPass(e.target.value),
+              placeholder: "Nh\u1EADp m\u1EADt kh\u1EA9u...",
+              required: true,
+              className: "w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-amber-400"
+            }
+          )), loginErr && /* @__PURE__ */ React.createElement("div", { className: "text-xs font-bold text-rose-600" }, loginErr), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "submit",
+              className: "w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-heading font-extrabold text-xs shadow-xs"
+            },
+            "\u0110\u0103ng nh\u1EADp qu\u1EA3n tr\u1ECB"
+          ))
+        )
+      ) : (
+        /* BẢNG QUẢN TRỊ KHO SKIN (ĐÃ XÓA NÚT KHÔI PHỤC MẶC ĐỊNH) */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            className: "w-full max-w-2xl bg-white rounded-3xl border-2 border-amber-300 shadow-2xl overflow-hidden flex flex-col max-h-[88vh] max-h-[88dvh]",
+            onClick: (e) => e.stopPropagation()
+          },
+          /* @__PURE__ */ React.createElement("div", { className: "px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "font-heading font-extrabold text-sm sm:text-base text-amber-900" }, "QU\u1EA2N TR\u1ECA KHO SKIN SHOP \u0110\u1EE8C 37 (", skinCatalog.length, " SKIN)"), /* @__PURE__ */ React.createElement("div", { className: "text-[11px] font-semibold text-emerald-700" }, "\u2601\uFE0F ", cloudStatus, " \u2022 L\u1EA7n l\u01B0u g\u1EA7n nh\u1EA5t: ", lastSavedAt)), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: handleAdminLogout,
+              className: "px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold border border-rose-200"
+            },
+            "\u{1F512} \u0110\u0103ng xu\u1EA5t"
+          ), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: () => setShowAdminModal(false),
+              className: "w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold"
+            },
+            "\u2715"
+          ))),
+          /* @__PURE__ */ React.createElement("div", { className: "px-5 py-2.5 bg-amber-50/70 border-b border-amber-200/70 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: handleManualSaveCatalog,
+              className: "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold"
+            },
+            "\u{1F4BE} L\u01B0u Kho Ngay"
+          ), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: handleCopyForGeminiHardSave,
+              className: "px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold shadow-2xs"
+            },
+            "\u{1F4CC} Copy G\u1EEDi Gemini L\u01B0u C\u1EE9ng"
+          ), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: handleExportJsonBackup,
+              className: "px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] font-bold"
+            },
+            "\u2B07\uFE0F T\u1EA3i file (.json)"
+          ), /* @__PURE__ */ React.createElement("label", { className: "px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-[11px] font-bold cursor-pointer" }, "\u2B06\uFE0F Nh\u1EADp file (.json)", /* @__PURE__ */ React.createElement(
+            "input",
+            {
+              type: "file",
+              accept: ".json,application/json",
+              hidden: true,
+              onChange: handleImportJsonBackup
+            }
+          )), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: () => setShowBackupBox((prev) => !prev),
+              className: "px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold"
+            },
+            "\u{1F4CB} M\xE3 Zalo"
+          ))),
+          showBackupBox && /* @__PURE__ */ React.createElement("div", { className: "px-5 py-3 bg-blue-50/60 border-b border-blue-200 space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2 flex-wrap" }, /* @__PURE__ */ React.createElement("span", { className: "text-[11px] font-bold text-blue-900" }, "Copy m\xE3 c\u1EA5t v\xE0o Cloud Zalo ho\u1EB7c d\xE1n m\xE3 c\u0169 v\xE0o \u0111\xE2y \u0111\u1EC3 kh\xF4i ph\u1EE5c:"), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: handleCopyBackupCode,
+              className: "px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold"
+            },
+            "Copy m\xE3 kho hi\u1EC7n t\u1EA1i"
+          )), /* @__PURE__ */ React.createElement("div", { className: "flex gap-2" }, /* @__PURE__ */ React.createElement(
+            "input",
+            {
+              type: "text",
+              value: backupCodeInput,
+              onChange: (e) => setBackupCodeInput(e.target.value),
+              placeholder: "D\xE1n m\xE3 sao l\u01B0u JSON v\xE0o \u0111\xE2y...",
+              className: "flex-1 px-3 py-1.5 rounded-lg border border-blue-200 text-xs bg-white"
+            }
+          ), /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: handleRestoreFromCode,
+              className: "px-3 py-1.5 rounded-lg bg-slate-900 text-amber-300 text-xs font-bold"
+            },
+            "N\u1EA1p m\xE3"
+          ))),
+          /* @__PURE__ */ React.createElement("div", { className: "p-4 sm:p-5 overflow-y-auto space-y-4 flex-1" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between flex-wrap gap-2" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5 flex-wrap" }, TIER_LIST.map((tier) => /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              key: tier,
+              type: "button",
+              onClick: () => setAdminTierFilter(tier),
+              className: `px-3 py-1 rounded-xl text-xs font-bold transition ${adminTierFilter === tier ? "bg-amber-500 text-white" : "bg-slate-100 hover:bg-slate-200 text-slate-600"}`
+            },
+            tier
+          ))), /* @__PURE__ */ React.createElement(
+            "input",
+            {
+              type: "text",
+              value: adminSearch,
+              onChange: (e) => setAdminSearch(e.target.value),
+              placeholder: "T\xECm theo t\u01B0\u1EDBng ho\u1EB7c t\xEAn...",
+              className: "w-full sm:w-52 px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-amber-400"
+            }
+          )), /* @__PURE__ */ React.createElement("div", { className: "border border-slate-200 rounded-2xl divide-y divide-slate-100 max-h-72 overflow-y-auto" }, filteredAdminSkins.map((skin2) => /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              key: skin2.id,
+              className: "px-3.5 py-2.5 hover:bg-slate-50"
+            },
+            editingSkinId === skin2.id ? /* @__PURE__ */ React.createElement("div", { className: "space-y-2" }, /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-2" }, /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "text",
+                value: editingHeroVal,
+                onChange: (e) => setEditingHeroVal(e.target.value),
+                placeholder: "T\xEAn t\u01B0\u1EDBng",
+                className: "px-2.5 py-1.5 rounded-lg border border-amber-400 text-xs font-bold bg-white"
+              }
+            ), /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "text",
+                value: editingNameVal,
+                onChange: (e) => setEditingNameVal(e.target.value),
+                placeholder: "T\xEAn trang ph\u1EE5c",
+                className: "px-2.5 py-1.5 rounded-lg border border-amber-400 text-xs font-bold bg-white"
+              }
+            ), /* @__PURE__ */ React.createElement(
+              "select",
+              {
+                value: editingTierVal,
+                onChange: (e) => setEditingTierVal(e.target.value),
+                className: "px-2.5 py-1.5 rounded-lg border border-amber-400 text-xs font-bold bg-white"
+              },
+              /* @__PURE__ */ React.createElement("option", { value: "SSS+" }, "SSS+"),
+              /* @__PURE__ */ React.createElement("option", { value: "Collab Anime" }, "Collab Anime"),
+              /* @__PURE__ */ React.createElement("option", { value: "SSS" }, "SSS"),
+              /* @__PURE__ */ React.createElement("option", { value: "SS" }, "SS")
+            ), /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "number",
+                value: editingPriceVal,
+                onChange: (e) => setEditingPriceVal(e.target.value),
+                placeholder: "Gi\xE1 thu (VN\u0110)",
+                className: "px-2.5 py-1.5 rounded-lg border border-amber-400 text-xs font-bold bg-white"
+              }
+            )), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2" }, /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "text",
+                value: editingNoteVal,
+                onChange: (e) => setEditingNoteVal(e.target.value),
+                placeholder: "\u0110\xE1nh gi\xE1 skin (VD: H\xE0ng g\xE1nh acc, 3S \u0111\u1ED9n, h\u1EBFt th\u1EDDi...)",
+                className: "flex-1 px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs bg-white"
+              }
+            ), /* @__PURE__ */ React.createElement(
+              "button",
+              {
+                type: "button",
+                onClick: () => handleSaveEditSkin(skin2.id),
+                className: "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
+              },
+              "L\u01B0u"
+            ), /* @__PURE__ */ React.createElement(
+              "button",
+              {
+                type: "button",
+                onClick: () => setEditingSkinId(null),
+                className: "px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold shrink-0"
+              },
+              "H\u1EE7y"
+            ))) : /* @__PURE__ */ React.createElement("div", { className: "flex items-center justify-between gap-2" }, /* @__PURE__ */ React.createElement("div", { className: "min-w-0 flex-1" }, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-1.5 flex-wrap" }, /* @__PURE__ */ React.createElement("span", { className: "font-bold text-xs text-slate-900" }, "[", skin2.hero, "] ", skin2.name), /* @__PURE__ */ React.createElement("span", { className: "text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200" }, skin2.tier)), /* @__PURE__ */ React.createElement("div", { className: "text-[11px] text-slate-500 truncate mt-0.5" }, "\u{1F4AC} ", getSkinReview(skin2))), /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 shrink-0" }, /* @__PURE__ */ React.createElement("span", { className: "font-extrabold text-xs text-amber-800" }, formatVnd(skin2.buyPrice)), /* @__PURE__ */ React.createElement(
+              "button",
+              {
+                type: "button",
+                onClick: () => handleStartEditSkin(skin2),
+                className: "px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold"
+              },
+              "S\u1EEDa skin"
+            ), /* @__PURE__ */ React.createElement(
+              "button",
+              {
+                type: "button",
+                onClick: () => handleDeleteSkin(skin2.id),
+                className: "p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs",
+                title: "X\xF3a skin n\xE0y"
+              },
+              "\u{1F5D1}\uFE0F"
+            )))
+          ))), /* @__PURE__ */ React.createElement(
+            "form",
+            {
+              onSubmit: handleAddNewSkin,
+              className: "p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5"
+            },
+            /* @__PURE__ */ React.createElement("div", { className: "font-heading font-bold text-xs text-slate-800" }, "Th\xEAm trang ph\u1EE5c m\u1EDBi v\xE0o kho:"),
+            /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-2" }, /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "text",
+                value: newSkinHero,
+                onChange: (e) => setNewSkinHero(e.target.value),
+                placeholder: "T\u01B0\u1EDBng (VD: Nakroth)",
+                className: "px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+              }
+            ), /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "text",
+                value: newSkinName,
+                onChange: (e) => setNewSkinName(e.target.value),
+                placeholder: "T\xEAn Skin",
+                className: "px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+              }
+            ), /* @__PURE__ */ React.createElement(
+              "select",
+              {
+                value: newSkinTier,
+                onChange: (e) => setNewSkinTier(e.target.value),
+                className: "px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white"
+              },
+              /* @__PURE__ */ React.createElement("option", { value: "SSS+" }, "SSS+"),
+              /* @__PURE__ */ React.createElement("option", { value: "Collab Anime" }, "Collab Anime"),
+              /* @__PURE__ */ React.createElement("option", { value: "SSS" }, "SSS"),
+              /* @__PURE__ */ React.createElement("option", { value: "SS" }, "SS")
+            ), /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "number",
+                value: newSkinPrice,
+                onChange: (e) => setNewSkinPrice(e.target.value),
+                placeholder: "Gi\xE1 thu (VN\u0110)",
+                className: "px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-white"
+              }
+            )),
+            /* @__PURE__ */ React.createElement(
+              "input",
+              {
+                type: "text",
+                value: newSkinNote,
+                onChange: (e) => setNewSkinNote(e.target.value),
+                placeholder: "\u0110\xE1nh gi\xE1 skin (VD: H\xE0ng g\xE1nh acc, 3S \u0111\u1ED9n, \u0111\u1ED3 c\u1ED5 h\u1EBFt th\u1EDDi...)",
+                className: "w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+              }
+            ),
+            /* @__PURE__ */ React.createElement(
+              "button",
+              {
+                type: "submit",
+                className: "w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-105 text-slate-950 font-heading font-extrabold text-xs shadow-xs"
+              },
+              "+ L\u01B0u Skin M\u1EDBi V\xE0o Kho (",
+              skinCatalog.length + 1,
+              " Skin)"
+            )
+          )),
+          /* @__PURE__ */ React.createElement("div", { className: "p-4 border-t border-slate-100 flex items-center justify-end gap-2" }, /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: () => setShowAdminModal(false),
+              className: "px-5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white"
+            },
+            "\u0110\xF3ng"
+          ))
+        )
+      )
+    )
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+
+</script></body></html>
