@@ -40,9 +40,7 @@ const SHOP_INFO = {
   zaloPhone: "0398386678",
   zaloOwner: "Tr\u1EA7n \u0110\u1EE9c",
   zaloLink: "https://zalo.me/0398386678",
-  shopCatalogLink: "https://catalog.zalo.me/?cid=CjN9IZQMd0avihWZDe7ZUZkni2u-XUHcHhRNCpVmuM9SnCv7DVEKQm",
-  adminEmail: "amewaston2017@gmail.com",
-  adminPass: "021107"
+  shopCatalogLink: "https://catalog.zalo.me/?cid=CjN9IZQMd0avihWZDe7ZUZkni2u-XUHcHhRNCpVmuM9SnCv7DVEKQm"
 };
 const TIER_LIST = ["ALL", "SSS+", "Collab Anime", "SSS", "SS"];
 const TIER_BADGE_STYLE = {
@@ -829,7 +827,8 @@ function App() {
   const [cloudStatus, setCloudStatus] = useState("\u0110ang k\u1EBFt n\u1ED1i \u0111\xE1m m\xE2y...");
   const [skinCatalog, setSkinCatalog] = useState(DEFAULT_56_SKINS);
   const [lastSavedAt, setLastSavedAt] = useState("\u0110ang t\u1EA3i t\u1EEB \u0111\xE1m m\xE2y...");
-  const [isAdminAuth, setIsAdminAuth] = useState(false);
+  const [isAdminAuth, setIsAdminAuth] = useState(() => Boolean(sessionStorage.getItem("shopduc37_admin_token")));
+  const [adminToken, setAdminToken] = useState(() => sessionStorage.getItem("shopduc37_admin_token") || "");
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPass, setLoginPass] = useState("");
   const [loginErr, setLoginErr] = useState("");
@@ -869,91 +868,69 @@ function App() {
     toastTimerRef.current = setTimeout(() => setToastMsg(""), 3200);
   };
   useEffect(() => {
-    if (!auth) {
-      setCloudStatus("Ch\u1EBF \u0111\u1ED9 ngo\u1EA1i tuy\u1EBFn (ch\u01B0a c\u1EA5u h\xECnh \u0111\xE1m m\xE2y)");
-      return;
-    }
-    const initAuth = async () => {
+    let cancelled = false;
+    const loadCatalog = async () => {
       try {
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
+        const res = await fetch("/api/catalog", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (cancelled) return;
+        if (Array.isArray(data.skins) && data.skins.length > 0) {
+          setSkinCatalog(data.skins);
+          setLastSavedAt(data.updatedAt || "Đã đồng bộ máy chủ");
         } else {
-          await signInAnonymously(auth);
+          setLastSavedAt("Kho mặc định (chưa sửa)");
         }
+        setCloudStatus(data.configured ? "Đã đồng bộ đám mây trực tuyến" : "Chế độ tạm (chưa gắn KV)");
       } catch (err) {
-        console.error("L\u1ED7i x\xE1c th\u1EF1c \u0111\u1ED3ng b\u1ED9:", err);
-        setCloudStatus("L\u1ED7i k\u1EBFt n\u1ED1i \u0111\u1ED3ng b\u1ED9");
+        if (cancelled) return;
+        console.error("Lỗi tải kho skin:", err);
+        setLastSavedAt("Kho mặc định");
+        setCloudStatus("Chế độ ngoại tuyến (không có API máy chủ)");
       }
     };
-    initAuth();
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-    });
-    return () => unsubscribe();
-  }, []);
-  useEffect(() => {
-    if (!user || !db) return;
-    const catalogRef = doc(
-      db,
-      "artifacts",
-      appId,
-      "public",
-      "data",
-      "shopduc37_config",
-      "skin_catalog"
-    );
-    const unsubCatalog = onSnapshot(
-      catalogRef,
-      (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          if (Array.isArray(data.skins) && data.skins.length > 0) {
-            setSkinCatalog(data.skins);
-          }
-          if (data.updatedAt) {
-            setLastSavedAt(data.updatedAt);
-          }
-        } else {
-          setLastSavedAt("Kho m\u1EB7c \u0111\u1ECBnh (ch\u01B0a s\u1EEDa)");
-        }
-        setCloudStatus("\u0110\xE3 \u0111\u1ED3ng b\u1ED9 \u0111\xE1m m\xE2y tr\u1EF1c tuy\u1EBFn");
-      },
-      (err) => {
-        console.error("L\u1ED7i t\u1EA3i kho skin:", err);
-        setCloudStatus("Kh\xF4ng th\u1EC3 t\u1EA3i kho tr\u1EF1c tuy\u1EBFn");
-      }
-    );
+    loadCatalog();
     return () => {
-      unsubCatalog();
+      cancelled = true;
     };
-  }, [user]);
+  }, []);
   const persistCatalogNow = async (nextCatalog) => {
     const nowStr = getNowTimeStr();
     setLastSavedAt(nowStr);
-    if (!user || !db) {
-      showToast("Ch\u01B0a k\u1EBFt n\u1ED1i xong \u0111\xE1m m\xE2y, vui l\xF2ng \u0111\u1EE3i 2 gi\xE2y r\u1ED3i th\u1EED l\u1EA1i!");
+    const token = adminToken || sessionStorage.getItem("shopduc37_admin_token") || "";
+    if (!token) {
+      showToast("Vui lòng đăng nhập lại Chủ Web để lưu dữ liệu!");
       return false;
     }
     try {
-      const catalogRef = doc(
-        db,
-        "artifacts",
-        appId,
-        "public",
-        "data",
-        "shopduc37_config",
-        "skin_catalog"
-      );
-      await setDoc(catalogRef, {
-        skins: nextCatalog,
-        updatedAt: nowStr,
-        updatedBy: user.uid
+      const res = await fetch("/api/catalog", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          skins: nextCatalog,
+          updatedAt: nowStr
+        })
       });
-      setCloudStatus("\u0110\xE3 \u0111\u1ED3ng b\u1ED9 \u0111\xE1m m\xE2y tr\u1EF1c tuy\u1EBFn");
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        sessionStorage.removeItem("shopduc37_admin_token");
+        setAdminToken("");
+        setIsAdminAuth(false);
+        showToast(data.error || "Phiên đăng nhập hết hạn, vui lòng đăng nhập lại!");
+        return false;
+      }
+      if (!res.ok) {
+        showToast(data.error || "Lỗi khi lưu lên đám mây, vui lòng thử lại!");
+        return false;
+      }
+      setCloudStatus("Đã đồng bộ đám mây trực tuyến");
       return true;
     } catch (err) {
-      console.error("L\u1ED7i l\u01B0u \u0111\xE1m m\xE2y:", err);
-      showToast("L\u1ED7i khi l\u01B0u l\xEAn \u0111\xE1m m\xE2y, vui l\xF2ng th\u1EED l\u1EA1i!");
+      console.error("Lỗi lưu đám mây:", err);
+      showToast("Lỗi khi lưu lên đám mây, vui lòng thử lại!");
       return false;
     }
   };
@@ -1187,22 +1164,40 @@ function App() {
       setPngPreview(dataUrl);
     }
   };
-  const handleAdminLogin = (e) => {
+  const handleAdminLogin = async (e) => {
     e.preventDefault();
-    if (loginEmail.trim().toLowerCase() === SHOP_INFO.adminEmail.toLowerCase() && loginPass.trim() === SHOP_INFO.adminPass) {
-      setIsAdminAuth(true);
-      setLoginErr("");
-      setLoginPass("");
-      showToast("\u0110\u0103ng nh\u1EADp Ch\u1EE7 Web th\xE0nh c\xF4ng!");
-    } else {
-      setLoginErr("Sai t\xE0i kho\u1EA3n ho\u1EB7c m\u1EADt kh\u1EA9u Ch\u1EE7 Web!");
+    setLoginErr("");
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: loginEmail.trim(),
+          password: loginPass.trim()
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.token) {
+        sessionStorage.setItem("shopduc37_admin_token", data.token);
+        setAdminToken(data.token);
+        setIsAdminAuth(true);
+        setLoginErr("");
+        setLoginPass("");
+        showToast("Đăng nhập Chủ Web thành công!");
+      } else {
+        setLoginErr(data.error || "Sai tài khoản hoặc mật khẩu Chủ Web!");
+      }
+    } catch (err) {
+      setLoginErr("Không thể kết nối máy chủ đăng nhập. Vui lòng thử lại!");
     }
   };
   const handleAdminLogout = () => {
+    sessionStorage.removeItem("shopduc37_admin_token");
+    setAdminToken("");
     setIsAdminAuth(false);
     setEditingSkinId(null);
     setShowBackupBox(false);
-    showToast("\u0110\xE3 kh\xF3a quy\u1EC1n Ch\u1EE7 Web.");
+    showToast("Đã khóa quyền Chủ Web.");
   };
   const handleManualSaveCatalog = async () => {
     const ok = await persistCatalogNow(skinCatalog);
